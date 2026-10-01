@@ -1,116 +1,108 @@
 schema: hugoblox/author/v1
 slug: me
 is_owner: true
+
 name:
-  display: Dr. Alex Johnson
-  given: Alex
-  family: Johnson
-  alternate: ''  # Example: 王伟
-  pronunciation: ''  # Example: Wáng Wěi
-  pronouns: he/him
-postnominals:
-  - PhD
-  - MIEEE
+  display: Dr. Mansour Kanani
+  given: Mansour
+  family: Kanani
+
 status:
-  icon: "☕️"
-role: Senior AI Research Scientist
+  icon: "☀️"
+
+role: Assistant Professor, Materials Physics & Advanced Simulations
+
 bio: |
-  Alex Johnson is a Senior AI Research Scientist at Meta AI. His research
-  has been published in top conferences like NeurIPS and ICML, with over
-  10,000 citations. Alex is passionate about pushing the boundaries of AI
-  while ensuring ethical development.
+  Mansour Kanani is an Assistant Professor in the Department of Materials Science
+  and Engineering at Shiraz University, Iran. He leads the Fabrication and Analysis 
+  of Solar Cells laboratory and directs the Materials High-Performance Computing
+  Center. His research combines first-principles and atomistic simulation with
+  experiment to design materials for solar cells, sensors and energy storage.
 
 affiliations:
-  - name: Meta AI
-    url: https://ai.meta.com/
+  - name: Shiraz University
+    url: https://cme.shirazu.ac.ir/en/~kanani
 
 links:
-  - icon: at-symbol
-    url: mailto:alex.johnson@example.com
-    label: E-mail Me
-  - icon: brands/x
-    url: https://x.com/example
-  - icon: brands/github
-    url: https://github.com/example
-  - icon: brands/linkedin
-    url: https://www.linkedin.com/in/example/
   - icon: academicons/google-scholar
-    url: https://scholar.google.com/citations?user=example
+    url: https://scholar.google.com/citations?user=tatVx3MAAAAJ
+    label: Google Scholar
   - icon: academicons/orcid
-    url: https://orcid.org/0000-0002-1825-0097
+    url: https://orcid.org/0000-0001-8764-3655
+    label: ORCID
+  - icon: hero/globe-alt
+    url: https://cme.shirazu.ac.ir/en/~kanani
+    label: University page
+  # TODO: add your email:
+  - icon: at-symbol
+    url: mailto:mkanani@shirazu.ac.ir
+    label: E-mail
 
 interests:
-  - Large Language Models
-  - Computer Vision
-  - Reinforcement Learning
-  - AI Ethics
+  - Density Functional Theory
+  - Perovskite and Thin-Film Solar Cells
+  - Atomistic and Multiscale Simulation
+  - Semiconductor Materials and Sensors
+  - Li-ion Battery Cathodes
 
 education:
-  - degree: PhD Computer Science
-    institution: Stanford University
-    start: 2015-09-01
-    end: 2019-06-30
-    summary: |
-      Thesis on scaling laws for neural language models. Published 5 papers in NeurIPS and ICML.
-    button:
-      text: Download dissertation
-      url: /resume.pdf
-      icon: hero/arrow-down-tray
-  - degree: MS Computer Science
-    institution: Carnegie Mellon University
-    start: 2013-09-01
-    end: 2015-05-31
-  - degree: BS Computer Science
-    institution: MIT
-    start: 2009-09-01
-    end: 2013-05-31
+  - degree: PhD, Materials Simulation
+    institution: Ruhr University Bochum (ICAMS), Germany
+    start: 2011-06-01
+    end: 2015-10-19
+  - degree: MSc, Materials Science and Engineering
+    institution: Shiraz University, Iran
+    start: 2006-01-01
+    end: 2009-12-31
+  # TODO: add BSc if you want it shown
 
 experience:
-  - role: Senior AI Research Scientist
-    org: Meta AI
-    start: 2020-01-01
+  - role: Assistant Professor
+    org: Shiraz University, Materials Science and Engineering
+    start: 2017-09-10
     summary: |
-      Leading research on multimodal AI systems. Contributed to Llama 2 and other open-source models.
-    button:
-      text: View portfolio
-      url: /
-      icon: hero/arrow-down-tray
-  - role: AI Research Intern
-    org: OpenAI
-    start: 2019-06-01
-    end: 2019-12-31
-    summary: |
-      Worked on GPT-3 scaling. Co-authored paper on prompt engineering.
+      Leads the Fabrication and Analysis of Solar Cells lab and the Materials
+      High-Performance Computing Center.
+  - role: Visiting International Professor
+    org: ICAMS, Ruhr University Bochum, Germany
+    start: 2021-09-01
+    end: 2021-10-01
+  - role: Postdoctoral Researcher
+    org: Shiraz University
+    start: 2016-01-01
+    end: 2017-09-09
+  - role: Research Assistant
+    org: ICAMS, Ruhr University Bochum, Germany
+    start: 2012-01-01
+    end: 2015-12-31
+  - role: Invited Researcher
+    org: Imperial College London, Materials Theory and Simulation
+    start: 2014-01-20
+    end: 2014-02-20
 
+# TODO: adjust levels (1-5) and items to your own view
 skills:
-  - name: Technical Skills
+  - name: Simulation
+    items:
+      - label: DFT (Quantum ESPRESSO, VASP)
+        level: 5
+      - label: Molecular Dynamics (LAMMPS)
+        level: 4
+      - label: Device Modelling (COMSOL, SCAPS)
+        level: 4
+  - name: Computing
     items:
       - label: Python
-        level: 5
-      - label: Machine Learning
-        level: 5
-      - label: Cloud Computing
         level: 4
-  - name: Research & Communication
-    items:
-      - label: Academic Writing
-        level: 5
-      - label: Conference Presentations
-        level: 4
-      - label: Grant Proposals
+      - label: HPC / Slurm administration
         level: 4
 
 languages:
-  - name: English
+  - name: Persian
     level: 5
     label: Native
-  - name: Spanish
+  - name: English
     level: 4
     label: Fluent
 
-awards:
-  - title: Best Paper Award
-    awarder: NeurIPS
-    date: "2022-12-01"
-    summary: Awarded for groundbreaking work on efficient training of large models.
-    icon: hero/trophy
+awards: []
