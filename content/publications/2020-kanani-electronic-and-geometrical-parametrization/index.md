@@ -6,7 +6,6 @@ publishDate: "2020-01-01"
 publication_types: ["article-journal"]
 publication: "*Physical Chemistry Chemical Physics*"
 doi: "10.1039/d0cp05142j"
-abstract: "Parameterizing the role of organic/inorganic A site cations on the perovskite band gap, to build a systematic bottom-up approach for comparing various A site cation candidates."
 summary: ''
 featured: false
 ---

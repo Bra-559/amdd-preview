@@ -6,7 +6,6 @@ publishDate: "2023-10-01"
 publication_types: ["article-journal"]
 publication: "*Journal of Energy Storage*"
 doi: "10.1016/j.est.2023.107983"
-abstract: ""
 summary: ''
 featured: true
 ---

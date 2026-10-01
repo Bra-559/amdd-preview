@@ -6,7 +6,6 @@ publishDate: "2014-11-01"
 publication_types: ["article-journal"]
 publication: "*Intermetallics*"
 doi: "10.1016/j.intermet.2014.06.001"
-abstract: ""
 summary: ''
 featured: false
 ---
