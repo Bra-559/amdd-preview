@@ -34,47 +34,51 @@ sections:
           filename: hero.jpg
           filters:
             brightness: 0.5
-            
+
   - block: markdown
     id: vision
     content:
       title: 'Vision'
       subtitle: 'Combined experiment, physics-based modelling and Scientific AI'
       text: |-
-        **01 · Fabricate:** Thin films and solar cells are made in our own laboratory.
-
-        **02 · Analyse:** Measurements are compared with calculations to understand what controls performance.
-
-        **03 · Simulate:** DFT, molecular dynamics and multiscale models predict structure and properties.
-
-        **04 · Learn from data:** Machine learning accelerates screening and links results across the cycle.
+        <style>
+        .ac-wrap{width:min(1100px,92vw);margin-left:calc(50% - min(1100px,92vw)/2)}
+        .ac-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(4,1fr)}
+        .ac-grid.two{grid-template-columns:repeat(2,1fr)}
+        @media(max-width:900px){.ac-grid,.ac-grid.two{grid-template-columns:1fr 1fr}}
+        @media(max-width:560px){.ac-grid,.ac-grid.two{grid-template-columns:1fr}}
+        .ac{background:#fff;border:1px solid #DCE5EE;border-radius:8px;overflow:hidden;text-align:left}
+        .ac-ph{position:relative;aspect-ratio:16/10;background:#E3F4F0;border-bottom:2px dashed #067A68;display:flex;align-items:center;justify-content:center;color:#05665A;font-size:.8rem;font-weight:600;text-align:center;padding:.5rem}
+        .ac-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
+        .ac-b{padding:1.1rem 1.25rem 1.3rem}
+        .ac-n{font-size:1.6rem;font-weight:600;color:#067A68;line-height:1}
+        .ac-t{font-size:1.15rem;font-weight:600;color:#14263B;margin:.35rem 0}
+        .ac-t a{color:#14263B;text-decoration:none}
+        .ac-d{font-size:.95rem;color:#51647A;line-height:1.5}
+        </style>
+        <div class="ac-wrap"><div class="ac-grid">
+        <div class="ac"><div class="ac-ph">[Photo: lab fabrication]<img src="uploads/vision-fabricate.jpg" alt="" onerror="this.style.display='none'"></div><div class="ac-b"><div class="ac-n">01</div><div class="ac-t">Fabricate</div><div class="ac-d">Thin films and solar cells are made in our own laboratory.</div></div></div>
+        <div class="ac"><div class="ac-ph">[Photo: measurement setup]<img src="uploads/vision-analyse.jpg" alt="" onerror="this.style.display='none'"></div><div class="ac-b"><div class="ac-n">02</div><div class="ac-t">Analyse</div><div class="ac-d">Measurements are compared with calculations to understand what controls performance.</div></div></div>
+        <div class="ac"><div class="ac-ph">[Photo: simulation / DFT output]<img src="uploads/vision-simulate.jpg" alt="" onerror="this.style.display='none'"></div><div class="ac-b"><div class="ac-n">03</div><div class="ac-t">Simulate</div><div class="ac-d">DFT, molecular dynamics and multiscale models predict structure and properties.</div></div></div>
+        <div class="ac"><div class="ac-ph">[Image: data / ML workflow]<img src="uploads/vision-data.jpg" alt="" onerror="this.style.display='none'"></div><div class="ac-b"><div class="ac-n">04</div><div class="ac-t">Learn from data</div><div class="ac-d">Machine learning accelerates screening and links results across the cycle.</div></div></div>
+        </div></div>
     design:
       columns: '1'
 
-  - block: research-areas
+  - block: markdown
     id: research
     content:
-      title: Research
-      subtitle: Four connected research lines
-      items:
-        - title: Computational materials science
-          description: Electronic structure, defects, interfaces and dynamics of semiconductors and functional materials.
-          icon: hero/cpu-chip
-          url: research/
-        - title: Fabrication and characterization
-          description: Synthesis and analysis of thin films, sensors and energy-storage materials.
-          icon: hero/beaker
-          url: research/
-        - title: Data-driven methods
-          description: Machine-learned potentials and screening workflows that complement physics-based models.
-          icon: hero/sparkles
-          url: research/
-        - title: Photovoltaics and optoelectronics
-          description: Perovskite and tandem solar cells, from band-gap engineering to device simulation.
-          icon: hero/sun
-          url: research/
+      title: 'Research'
+      subtitle: 'Four connected research lines'
+      text: |-
+        <div class="ac-wrap"><div class="ac-grid two">
+        <div class="ac"><div class="ac-ph" style="aspect-ratio:21/9">[Photo: DFT / atomistic model]<img src="uploads/research-computational.jpg" alt="" onerror="this.style.display='none'"></div><div class="ac-b"><div class="ac-t"><a href="research/">Computational materials science</a></div><div class="ac-d">Electronic structure, defects, interfaces and dynamics of semiconductors and functional materials.</div></div></div>
+        <div class="ac"><div class="ac-ph" style="aspect-ratio:21/9">[Photo: lab or film sample]<img src="uploads/research-fabrication.jpg" alt="" onerror="this.style.display='none'"></div><div class="ac-b"><div class="ac-t"><a href="research/">Fabrication and characterization</a></div><div class="ac-d">Synthesis and analysis of thin films, sensors and energy-storage materials.</div></div></div>
+        <div class="ac"><div class="ac-ph" style="aspect-ratio:21/9">[Image: ML / screening workflow]<img src="uploads/research-data.jpg" alt="" onerror="this.style.display='none'"></div><div class="ac-b"><div class="ac-t"><a href="research/">Data-driven methods</a></div><div class="ac-d">Machine-learned potentials and screening workflows that complement physics-based models.</div></div></div>
+        <div class="ac"><div class="ac-ph" style="aspect-ratio:21/9">[Photo: solar cell / device]<img src="uploads/research-pv.jpg" alt="" onerror="this.style.display='none'"></div><div class="ac-b"><div class="ac-t"><a href="research/">Photovoltaics and optoelectronics</a></div><div class="ac-d">Perovskite and tandem solar cells, from band-gap engineering to device simulation.</div></div></div>
+        </div></div>
     design:
-      layout: cards
+      columns: '1'
 
   - block: markdown
     id: lab
