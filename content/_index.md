@@ -11,26 +11,30 @@ sections:
       title: ''
       subtitle: ''
       text: |-
-        <div style="max-width:660px;background:rgba(255,255,255,.94);padding:2.5rem;border-radius:.5rem;box-shadow:0 8px 28px rgba(11,58,117,.10)">
-        <p style="font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#067A68;margin:0 0 .75rem">Department of Materials Science and Engineering · Shiraz University</p>
-        <div style="font-size:2.4rem;line-height:1.15;font-weight:600;color:#0B3A75;margin:0 0 1rem">Investigating, designing and discovering next-generation energy materials through experiments, computation and AI.</div>
-        <p style="font-size:1.1rem;color:#51647A;margin:0 0 1.5rem">We combine first-principles and molecular dynamics computations, device modelling and simulation, and laboratory fabrication, enhanced with data-driven approaches. Lighting up the scientific pathway.</p>
-        <a href="#vision" style="display:inline-block;padding:.75rem 1.5rem;border-radius:4px;background:#0B3A75;color:#fff;font-weight:600;margin-right:.75rem;text-decoration:none">Vision</a>
-        <a href="#research" style="display:inline-block;padding:.75rem 1.5rem;border-radius:4px;border:1px solid #0B3A75;color:#0B3A75;font-weight:600;text-decoration:none">Research</a>
+        <div style="width:100vw;margin-left:calc(50% - 50vw);padding:0 6vw;box-sizing:border-box;text-align:left">
+        <div style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:2.2rem;padding:3.5rem 0">
+        <div style="max-width:560px">
+        <p style="font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7EE8CF;margin:0 0 .9rem">Department of Materials Science and Engineering · Shiraz University</p>
+        <div style="font-size:2.15rem;line-height:1.18;font-weight:600;color:#fff;margin:0 0 1rem">Investigating, designing and discovering next-generation energy materials through experiments, computation and AI.</div>
+        <p style="font-size:1.05rem;line-height:1.6;color:#E6EEF7;margin:0 0 1.6rem">We combine first-principles and molecular dynamics computations, device modelling and simulation, and laboratory fabrication, enhanced with data-driven approaches. Lighting up the scientific pathway.</p>
+        <a href="#vision" style="display:inline-block;padding:.7rem 1.5rem;border-radius:4px;background:#17C3A5;color:#08263F;font-weight:600;margin-right:.75rem;text-decoration:none">Vision</a>
+        <a href="#research" style="display:inline-block;padding:.7rem 1.5rem;border-radius:4px;border:1px solid #fff;color:#fff;font-weight:600;text-decoration:none">Research</a>
         </div>
-        <div style="display:flex;gap:1rem;align-items:stretch;max-width:560px;margin-top:2rem">
-        <div style="width:96px;height:96px;flex:none;border-radius:6px;background:#E3F4F0;border:2px dashed #067A68;display:flex;align-items:center;justify-content:center;color:#05665A;font-weight:600">MK</div>
-        <div style="flex:1;background:rgba(255,255,255,.94);padding:.9rem 1.2rem;border-radius:.5rem;box-shadow:0 8px 28px rgba(11,58,117,.10)"><div style="font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#51647A">Group leader</div><div style="font-size:1.25rem;font-weight:600;color:#14263B">Dr. Mansour Kanani</div><div style="font-size:.95rem;color:#51647A">Assistant Professor, Materials Physics and Advanced Simulations · <a href="experience/">Profile →</a></div></div>
+        <div style="display:flex;gap:1rem;align-items:center;max-width:560px">
+        <img src="uploads/profile.jpg" alt="Dr. Mansour Kanani" style="width:88px;height:88px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #fff;margin:0">
+        <div><div style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7EE8CF">Group leader</div><div style="font-size:1.25rem;font-weight:600;color:#fff">Dr. Mansour Kanani</div><div style="font-size:.92rem;color:#E6EEF7">Assistant Professor, Materials Physics and Advanced Simulations · <a href="experience/" style="color:#7EE8CF">Profile →</a></div></div>
+        </div>
+        </div>
         </div>
     design:
       columns: '1'
-      # Uncomment when you have the photo (put it in assets/media/hero.jpg):
-      # background:
-      #   image:
-      #     filename: hero.jpg
-      #     filters:
-      #       brightness: 1.0
-
+      background:
+        text_color_light: true
+        image:
+          filename: hero.jpg
+          filters:
+            brightness: 0.5
+            
   - block: markdown
     id: vision
     content:
