@@ -13,7 +13,7 @@ sections:
         The laboratory works on the fabrication and characterization of solar cells
         and related thin-film materials, closely linked to our simulation work.
 
-        <!-- TODO: add equipment list, photos, and lab members -->
+        Equipment: Physical Vapor Deposition (PVD), sputtering, photoluminescence (PL), sun simulator, Hall-effect measurement.
     design:
       columns: '1'
 
@@ -55,7 +55,7 @@ sections:
         ### Access and contact
         - **Director:** Dr. Mansour Kanani
         - **Technical expert:** Dr. Mohammad Moaddeli, m.moaddeli@shirazu.ac.ir
-        - Access policy: <!-- TODO: who can apply, how, any fees -->
+        - Access policy: researchers from within Shiraz University can use the laboratory and the cluster; contact the director or the technical expert.
     design:
       columns: '1'
 ---

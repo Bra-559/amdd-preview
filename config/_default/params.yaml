@@ -13,19 +13,20 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   identity:
     # Site name - shown in navbar, footer, copyright, and browser title by default
-    name: "Your Name"
+    name: "AMDD"
     # Legal entity for copyright notices (defaults to name if not set)
-    organization: ""
+    organization: "Shiraz University"
     # Schema.org type for structured data
-    type: person # person | organization | local_business
+    type: organization # person | organization | local_business
     # Short tagline displayed on your site
-    tagline: ""
+    tagline: "Advanced Materials Design & Discovery"
     # Site meta description for search engines and social sharing
-    description: "The highly-customizable Hugo Academic theme powered by HugoBlox
-      Kit. Easily create your personal academic website."
+    description: "Computational Materials Science & Engineering, Department of Materials Science and Engineering,
+     Shiraz University: solar cells, atomistic simulation, and the Materials High-Performance Computing Center."
     # Social accounts (used for meta tags like Twitter Cards)
     social:
-      twitter: "GoOwnable" # Twitter/X handle for Twitter Cards (without @)
+      twitter: "" # Twitter/X handle for Twitter Cards (without @)
+      linkedin: "linkedin.com/in/mansour-kanani-23568a48"
 
   # ────────────────────────────────────────────────────────────────────────────
   # THEME
@@ -33,14 +34,14 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   theme:
     # Mode: 'light', 'dark', or 'system' (follows OS preference)
-    mode: system
+    mode: light
     # Theme pack: name from data/themes/ or { light: "x", dark: "y" } for mix-and-match
     pack: "default"
     # Optional: Override theme pack colors
     colors:
-      primary: "" # Tailwind palette name or hex (e.g., "indigo" or "#6366f1")
-      secondary: ""
-      neutral: "" # Affects gray utilities (text-gray-*, bg-gray-*)
+      primary: "#0B3A75"     # deep blue: links, buttons
+      secondary: "#0FA38A"   # teal: accents
+      neutral: "slate"       # cool grey text and borders # Affects gray utilities (text-gray-*, bg-gray-*)
     # Optional: Mode-specific color overrides
     colors_light: {}
     colors_dark: {}
@@ -49,11 +50,11 @@ hugoblox:
       background: ""
       foreground: ""
       header:
-        background: ""
-        foreground: ""
+        background: "#FFFFFF"
+        foreground: "#0B2A4F"
       footer:
-        background: ""
-        foreground: ""
+        background: "#0B2A4F"
+        foreground: "#DCE6F2"
 
   # ────────────────────────────────────────────────────────────────────────────
   # TYPOGRAPHY
@@ -69,9 +70,9 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   layout:
     # Border radius: 'none', 'sm', 'md', 'lg', or 'full'
-    radius: "md"
+    radius: "sm"
     # Spacing density: 'compact', 'comfortable', or 'spacious'
-    spacing: "spacious"
+    spacing: "comfortable"
     # Avatar shape in author profiles
     avatar_shape: circle # circle | square | rounded
 
@@ -86,17 +87,17 @@ hugoblox:
     # Stick to top on scroll
     sticky: true
     # Menu alignment
-    align: center # left | center | right
+    align: left # left | center | right
     # Feature toggles
     search: true
-    theme_toggle: true
-    theme_picker: true
-    language_switcher: true
+    theme_toggle: false
+    theme_picker: false
+    language_switcher: false
     # Call-to-action button
     cta:
-      enable: false
-      text: ""
-      url: ""
+      enable: true
+      text: "Contact"
+      url: "contact/"
 
   # ────────────────────────────────────────────────────────────────────────────
   # FOOTER
@@ -105,9 +106,10 @@ hugoblox:
   footer:
     # Footer style variant
     style: minimal # minimal | columns | centered
-    language_switcher: true
+    language_switcher: false
     # Custom footer text (HTML supported)
-    text: ""
+    text: "Fabrication and Analysis of Solar Cells Laboratory ·
+     Materials High-Performance Computing Center · Shiraz University"
 
   # ────────────────────────────────────────────────────────────────────────────
   # COPYRIGHT
@@ -115,7 +117,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   copyright:
     # Copyright notice - supports {year}, {name}, {license} placeholders
-    notice: "© {year} {name}. This work is licensed under {license}"
+    notice: "© {year} {name}."
     license:
       type: cc # cc | custom
       allow_derivatives: false
@@ -156,7 +158,7 @@ hugoblox:
   content:
     # Math rendering
     math:
-      enable: false
+      enable: true
     # Table of contents
     toc:
       enable: true
