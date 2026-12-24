@@ -1,137 +1,72 @@
-# ══════════════════════════════════════════════════════════════════════════════
-# HUGO BLOX CONFIGURATION
-# Schema: hugoblox.com/schema/v2
-# Tutorial: https://docs.hugoblox.com/tutorial/
-# Documentation: https://docs.hugoblox.com/
-# ══════════════════════════════════════════════════════════════════════════════
 hugoblox:
   schema: "2.0"
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # IDENTITY
-  # Site-level branding (for people/profiles, use the author system in content/authors/)
-  # ────────────────────────────────────────────────────────────────────────────
   identity:
-    # Site name - shown in navbar, footer, copyright, and browser title by default
     name: "AMDD"
-    # Legal entity for copyright notices (defaults to name if not set)
     organization: "Shiraz University"
-    # Schema.org type for structured data
-    type: organization # person | organization | local_business
-    # Short tagline displayed on your site
+    type: organization
     tagline: "Advanced Materials Design & Discovery"
-    # Site meta description for search engines and social sharing
-    description: "Computational Materials Science & Engineering, Department of Materials Science and Engineering,
-     Shiraz University: solar cells, atomistic simulation, and the Materials High-Performance Computing Center."
-    # Social accounts (used for meta tags like Twitter Cards)
+    description: "Computational Materials Science & Engineering, Department of Materials Science and Engineering, Shiraz University: solar cells, atomistic simulation, and the Materials High-Performance Computing Center."
     social:
-      twitter: "" # Twitter/X handle for Twitter Cards (without @)
+      twitter: ""
       linkedin: "linkedin.com/in/mansour-kanani-23568a48"
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # THEME
-  # Color and visual design system
-  # ────────────────────────────────────────────────────────────────────────────
   theme:
-    # Mode: 'light', 'dark', or 'system' (follows OS preference)
     mode: light
-    # Theme pack: name from data/themes/ or { light: "x", dark: "y" } for mix-and-match
     pack: "default"
-    # Optional: Override theme pack colors
     colors:
-      primary: "#0B3A75"     # deep blue: links, buttons
-      secondary: "#0FA38A"   # teal: accents
-      neutral: "slate"       # cool grey text and borders # Affects gray utilities (text-gray-*, bg-gray-*)
-    # Optional: Mode-specific color overrides
+      primary: "#14213D"
+      secondary: "#475569"
+      neutral: "slate"
     colors_light: {}
     colors_dark: {}
-    # Optional: Semantic surface color overrides
     surfaces:
-      background: ""
-      foreground: ""
+      background: "#FFFFFF"
+      foreground: "#1E293B"
       header:
-        background: "#FFFFFF"
-        foreground: "#0B2A4F"
+        background: "#14213D"
+        foreground: "#FFFFFF"
       footer:
-        background: "#0B2A4F"
-        foreground: "#DCE6F2"
+        background: "#14213D"
+        foreground: "#CBD5E1"
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # TYPOGRAPHY
-  # Font and text sizing
-  # ────────────────────────────────────────────────────────────────────────────
   typography:
-    # Theme pack: name from data/fonts/
-    pack: "academic"
+    pack: "default"
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # LAYOUT
-  # Spacing and shape tokens
-  # ────────────────────────────────────────────────────────────────────────────
   layout:
-    # Border radius: 'none', 'sm', 'md', 'lg', or 'full'
     radius: "sm"
-    # Spacing density: 'compact', 'comfortable', or 'spacious'
     spacing: "comfortable"
-    # Avatar shape in author profiles
-    avatar_shape: circle # circle | square | rounded
+    avatar_shape: circle
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # HEADER
-  # Site header and navigation bar
-  # ────────────────────────────────────────────────────────────────────────────
   header:
     enable: true
-    # Header style variant
-    style: navbar # navbar | navbar-simple | minimal
-    # Stick to top on scroll
+    style: navbar
     sticky: true
-    # Menu alignment
-    align: left # left | center | right
-    # Feature toggles
+    align: right
     search: true
     theme_toggle: false
     theme_picker: false
     language_switcher: false
-    # Call-to-action button
     cta:
-      enable: true
+      enable: false
       text: "Contact"
       url: "contact/"
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # FOOTER
-  # Site footer
-  # ────────────────────────────────────────────────────────────────────────────
   footer:
-    # Footer style variant
-    style: minimal # minimal | columns | centered
+    style: minimal
     language_switcher: false
-    # Custom footer text (HTML supported)
-    text: "Fabrication and Analysis of Solar Cells Laboratory ·
-     Materials High-Performance Computing Center · Shiraz University"
+    text: "Fabrication and Analysis of Solar Cells Laboratory · Materials High-Performance Computing Center · Shiraz University"
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # COPYRIGHT
-  # Legal notices and licensing
-  # ────────────────────────────────────────────────────────────────────────────
   copyright:
-    # Copyright notice - supports {year}, {name}, {license} placeholders
     notice: "© {year} {name}."
     license:
-      type: cc # cc | custom
+      type: cc
       allow_derivatives: false
       share_alike: true
       allow_commercial: false
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # SEO
-  # Search engine optimization - overrides and technical settings
-  # ────────────────────────────────────────────────────────────────────────────
   seo:
-    # Browser tab title override (defaults to identity.name if not set)
     title: ""
-    # For local_business identity type only
     location:
       address:
         street: ""
@@ -143,7 +78,6 @@ hugoblox:
         latitude: null
         longitude: null
       phone: ""
-    # AI/LLM crawler guidance (llms.txt)
     ai:
       allow:
         - /
@@ -151,42 +85,24 @@ hugoblox:
       note: "Guidance for AI crawlers - customize to match your public content."
       contact: ""
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # CONTENT
-  # Content rendering and behavior
-  # ────────────────────────────────────────────────────────────────────────────
   content:
-    # Math rendering
     math:
       enable: true
-    # Table of contents
     toc:
       enable: true
-    # Reading time estimates
     reading_time:
       enable: true
-    # Academic citations
     citations:
-      style: apa # apa | mla | chicago | ieee
+      style: apa
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # SEARCH
-  # Site search
-  # ────────────────────────────────────────────────────────────────────────────
   search:
     enable: true
-    # Trending/suggested search terms
     suggestions: []
-    # Quick action shortcuts in search modal
     quick_actions: []
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # COMMENTS
-  # User comments system
-  # ────────────────────────────────────────────────────────────────────────────
   comments:
     enable: false
-    provider: "" # giscus | disqus
+    provider: ""
     giscus:
       repo: ""
       repo_id: ""
@@ -195,15 +111,11 @@ hugoblox:
     disqus:
       shortname: ""
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # ANALYTICS
-  # Traffic and behavior analytics
-  # ────────────────────────────────────────────────────────────────────────────
   analytics:
     google:
-      measurement_id: "" # Google Analytics 4: G-XXXXXXXXXX
+      measurement_id: ""
     google_tag_manager:
-      container_id: "" # GTM-XXXXXXX
+      container_id: ""
     plausible:
       domain: ""
     fathom:
@@ -215,10 +127,6 @@ hugoblox:
     baidu:
       site_id: ""
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # VERIFICATION
-  # Search engine site verification codes
-  # ────────────────────────────────────────────────────────────────────────────
   verification:
     google: ""
     bing: ""
@@ -227,66 +135,35 @@ hugoblox:
     pinterest: ""
     naver: ""
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # REPOSITORY
-  # Source code repository for "Edit this page" links
-  # ────────────────────────────────────────────────────────────────────────────
   repository:
     enable: false
-    url: "" # e.g., https://github.com/username/repo
+    url: ""
     branch: main
     content_dir: content
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # LOCALE
-  # Regional formatting preferences
-  # ────────────────────────────────────────────────────────────────────────────
   locale:
-    date_format: "Jan 2, 2006" # Go time format
+    date_format: "Jan 2, 2006"
     time_format: "3:04 PM"
     address_format: en-us
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # SECURITY
-  # Security headers and policies (requires Netlify integration)
-  # ────────────────────────────────────────────────────────────────────────────
   security:
     csp:
       policy: ""
       report_only: false
-    frame_options: allow # deny | sameorigin | allow - allow enables iframe embedding
+    frame_options: allow
     permissions_policy: ""
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # PRIVACY
-  # Privacy and compliance features
-  # ────────────────────────────────────────────────────────────────────────────
   privacy:
     enable: false
     anonymize_analytics: true
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # DEBUG
-  # Development and debugging (hidden in production)
-  # ────────────────────────────────────────────────────────────────────────────
   debug:
     enable: false
     hud:
-      position: bottom-left # top-left | top-right | bottom-left | bottom-right
+      position: bottom-left
       opacity: 1.0
     export_logs: true
 
-  # ────────────────────────────────────────────────────────────────────────────
-  # PREMIUM
-  # Premium features and creator program (affiliates)
-  # ────────────────────────────────────────────────────────────────────────────
   pro:
-    # Hide "Powered by HugoBlox" attribution
-    # Requires: HugoBlox Premium to support HugoBlox via alternative means
-    # Note: Even with Premium, you can keep this false to support open source!
-    # Get Premium: https://hugoblox.com/premium
     hide_attribution: false
-
-    # Affiliate referral code for rewards program
-    # Join affiliate program: https://hugoblox.com/affiliates
     affiliate_code: ""

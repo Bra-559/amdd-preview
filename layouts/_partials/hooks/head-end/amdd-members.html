@@ -1,0 +1,801 @@
+<style>
+  .amdd-mem-sec {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 3.6rem 0;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    text-align: left;
+    overflow-x: clip;
+  }
+  .amdd-mem-sec.alt {
+    background: #F6F7F9;
+    border-top: 1px solid #E5E5E5;
+    border-bottom: 1px solid #E5E5E5;
+  }
+  .amdd-mem-wrap {
+    width: min(1180px, 92vw);
+    margin: 0 auto;
+    text-align: left;
+  }
+  .amdd-mem-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+  .amdd-mem-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .amdd-mem-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #526075;
+    margin: 0 0 0.4rem !important;
+  }
+  .amdd-mem-h2 {
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem) !important;
+    font-weight: 700 !important;
+    color: #14213D !important;
+    letter-spacing: -0.015em;
+    line-height: 1.25 !important;
+    margin: 0 0 0.45rem !important;
+  }
+  .amdd-mem-sub {
+    font-size: 0.96rem !important;
+    color: #526075 !important;
+    line-height: 1.65 !important;
+    max-width: 680px;
+    margin: 0 !important;
+  }
+  .amdd-mem-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.62rem 1.2rem;
+    border-radius: 6px;
+    border: 1px solid #14213D;
+    background: #FFFFFF;
+    color: #14213D !important;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .amdd-mem-all-btn:hover {
+    background: #14213D;
+    color: #FFFFFF !important;
+  }
+
+  /* دکمه‌های اسکرول افقی (فقط وقتی تعداد کارت‌ها در صفحه اصلی زیاد شود ظاهر می‌شوند) */
+  .amdd-mem-nav-btns {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .amdd-mem-nav-btns.is-visible {
+    display: inline-flex;
+  }
+  .amdd-mem-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #14213D;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .amdd-mem-nav-btn:hover {
+    background: #14213D;
+    border-color: #14213D;
+    color: #FFFFFF;
+  }
+
+  /* ردیف تک‌سطری کارتی در صفحه اصلی */
+  .amdd-mem-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    padding: 0.25rem 0.1rem 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+  }
+  .amdd-mem-row::-webkit-scrollbar {
+    height: 6px;
+  }
+  .amdd-mem-row::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .amdd-mem-row::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 999px;
+  }
+  .amdd-mem-row .amdd-mem-card {
+    flex: 0 0 calc((100% - 2.5rem) / 3);
+    min-width: 310px;
+    scroll-snap-align: start;
+  }
+
+  /* عکس دسته‌جمعی گروه (تا زمانی که group-photo.jpg اضافه نشده خودکار مخفی می‌ماند) */
+  .amdd-group-photo {
+    margin: 0 0 2rem;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #E5E5E5;
+    background: #14213D;
+    position: relative;
+  }
+  .amdd-group-photo img {
+    width: 100% !important;
+    max-height: 410px;
+    object-fit: cover;
+    display: block;
+    margin: 0 !important;
+  }
+  .amdd-group-photo-cap {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: rgba(20, 33, 61, 0.84);
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* نوار تب‌های فیلتر دسته‌بندی (مخصوص صفحه کامل /members/) */
+  .amdd-mem-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 2.1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .amdd-mem-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .amdd-mem-tab:hover {
+    border-color: #14213D;
+    color: #14213D;
+  }
+  .amdd-mem-tab.is-active {
+    background: #14213D;
+    border-color: #14213D;
+    color: #FFFFFF;
+  }
+  .amdd-mem-tab-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .amdd-mem-tab-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.08rem 0.45rem;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #475569;
+  }
+  .amdd-mem-tab.is-active .amdd-mem-tab-count {
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+  }
+
+  /* بلوک هر دسته (مخصوص صفحه کامل /members/) */
+  .amdd-mem-group {
+    margin-bottom: 2.4rem;
+  }
+  .amdd-mem-group:last-child {
+    margin-bottom: 0;
+  }
+  .amdd-mem-group-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+    padding-left: 0.85rem;
+    border-left: 4px solid var(--cat-color, #14213D);
+  }
+  .amdd-mem-group-title {
+    font-size: 1.12rem !important;
+    font-weight: 700 !important;
+    color: #14213D !important;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+  }
+  .amdd-mem-group-desc {
+    font-size: 0.84rem !important;
+    color: #64748B !important;
+    margin: 0.15rem 0 0 !important;
+    line-height: 1.45 !important;
+  }
+
+  /* گرید کارت‌ها (صفحه کامل) */
+  .amdd-mem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .amdd-mem-grid.is-single {
+    grid-template-columns: minmax(0, 560px);
+  }
+
+  /* کارت هر عضو */
+  .amdd-mem-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 4px solid var(--cat-color, #14213D);
+    border-radius: 10px;
+    padding: 1.35rem 1.4rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .amdd-mem-card.is-clickable {
+    cursor: pointer;
+  }
+  .amdd-mem-card.is-clickable:hover,
+  .amdd-mem-card.is-clickable:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(20, 33, 61, 0.08);
+    border-color: var(--cat-color, #14213D);
+    outline: none;
+  }
+  .amdd-mem-card.cat-alumni {
+    background: #FAFBFD;
+  }
+
+  .amdd-mem-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .amdd-mem-top-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .amdd-mem-avatar-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: none;
+    border: 2px solid var(--cat-border, #CBD5E1);
+    background: var(--cat-soft, #EEF2F6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .amdd-mem-avatar-wrap img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    margin: 0 !important;
+  }
+  .amdd-mem-initials {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cat-color, #14213D);
+    letter-spacing: 0.04em;
+  }
+
+  .amdd-mem-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: var(--cat-badge-bg, #EEF2F6);
+    color: var(--cat-badge-fg, #14213D);
+    border: 1px solid var(--cat-border, #DCE4EE);
+    margin-bottom: 0.38rem;
+  }
+  .amdd-mem-name {
+    font-size: 1.08rem !important;
+    font-weight: 700 !important;
+    color: #14213D !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+  .amdd-mem-role {
+    font-size: 0.85rem !important;
+    color: #526075 !important;
+    line-height: 1.48 !important;
+    margin: 0.22rem 0 0 !important;
+  }
+
+  .amdd-mem-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+  .amdd-mem-chip {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--cat-color, #14213D);
+    background: var(--cat-soft, #F6F7F9);
+    border: 1px solid var(--cat-border, #DCE4EE);
+    padding: 0.2rem 0.56rem;
+    border-radius: 5px;
+  }
+  .amdd-mem-topic {
+    font-size: 0.86rem !important;
+    color: #334155 !important;
+    line-height: 1.58 !important;
+    margin: 0.75rem 0 0 !important;
+  }
+
+  .amdd-mem-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #EEF2F6;
+    flex-wrap: wrap;
+  }
+  .amdd-mem-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .amdd-mem-link-pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #334155 !important;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    padding: 0.24rem 0.6rem;
+    border-radius: 5px;
+    text-decoration: none !important;
+    transition: all 0.18s ease;
+  }
+  .amdd-mem-link-pill:hover {
+    background: #14213D;
+    border-color: #14213D;
+    color: #FFFFFF !important;
+  }
+  .amdd-mem-profile-cta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--cat-color, #14213D) !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .amdd-mem-card.is-clickable:hover .amdd-mem-profile-cta {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+
+  /* حالت خالی برای دسته‌هایی که هنوز عضوی ندارند (مخصوص صفحه کامل) */
+  .amdd-mem-empty {
+    background: #FAFBFD;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    font-size: 0.88rem;
+    color: #64748B;
+  }
+
+  /* رنگ‌های اختصاصی هر ۴ دسته */
+  .amdd-cat-leader {
+    --cat-color: #14213D;
+    --cat-soft: #EEF2F8;
+    --cat-border: #C7D3E6;
+    --cat-badge-bg: #14213D;
+    --cat-badge-fg: #FFFFFF;
+  }
+  .amdd-cat-postdoc {
+    --cat-color: #0F766E;
+    --cat-soft: #F0FDFA;
+    --cat-border: #99F6E4;
+    --cat-badge-bg: #CCFBF1;
+    --cat-badge-fg: #0F766E;
+  }
+  .amdd-cat-student {
+    --cat-color: #1D4E89;
+    --cat-soft: #EFF6FF;
+    --cat-border: #BFDBFE;
+    --cat-badge-bg: #DBEAFE;
+    --cat-badge-fg: #1D4E89;
+  }
+  .amdd-cat-alumni {
+    --cat-color: #64748B;
+    --cat-soft: #F1F5F9;
+    --cat-border: #CBD5E1;
+    --cat-badge-bg: #E2E8F0;
+    --cat-badge-fg: #475569;
+  }
+
+  @media (max-width: 1024px) {
+    .amdd-mem-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .amdd-mem-row .amdd-mem-card {
+      flex: 0 0 calc((100% - 1.25rem) / 2);
+      min-width: 290px;
+    }
+  }
+  @media (max-width: 680px) {
+    .amdd-mem-grid,
+    .amdd-mem-grid.is-single {
+      grid-template-columns: 1fr;
+    }
+    .amdd-mem-row .amdd-mem-card {
+      flex: 0 0 86%;
+      min-width: 270px;
+    }
+  }
+</style>
+<meta id="amdd-members-data" name="amdd-members-data" content="{{ with hugo.Data.members }}{{ . | jsonify }}{{ else }}null{{ end }}">
+<script>
+  (function () {
+    function initAmddMembers() {
+      var roots = document.querySelectorAll('.amdd-members-root');
+      if (!roots.length) return;
+
+      var metaEl = document.getElementById('amdd-members-data');
+      var RAW_DATA = null;
+      try {
+        RAW_DATA = metaEl ? JSON.parse(metaEl.getAttribute('content') || 'null') : null;
+      } catch (e) {
+        RAW_DATA = null;
+      }
+
+      var rawList = Array.isArray(RAW_DATA)
+        ? RAW_DATA
+        : (RAW_DATA && Array.isArray(RAW_DATA.members) ? RAW_DATA.members : []);
+
+      var ALL_MEMBERS = rawList.map(function (m) {
+        var copy = Object.assign({}, m);
+        copy.category = String(m.category || '').trim().toLowerCase();
+        return copy;
+      });
+
+      var CATEGORIES = [
+        {
+          id: 'leader',
+          label: 'Group Leader',
+          short: 'Group Leader',
+          desc: 'Principal Investigator & Director of AMDD',
+          dot: '#14213D',
+          cls: 'amdd-cat-leader',
+          empty: 'Group Leader profile will appear here.'
+        },
+        {
+          id: 'postdoc',
+          label: 'Postdoctoral Researchers & Facility Managers',
+          short: 'Postdocs & Managers',
+          desc: 'Postdoctoral fellows and technical/executive leads of MHPC & Solar Cells Lab',
+          dot: '#0F766E',
+          cls: 'amdd-cat-postdoc',
+          empty: 'Postdoctoral researchers and facility managers will appear here.'
+        },
+        {
+          id: 'student',
+          label: 'PhD, MSc & BSc Students',
+          short: 'Students (PhD / MSc / BSc)',
+          desc: 'Graduate and undergraduate researchers working across simulation, AI, and experiments',
+          dot: '#1D4E89',
+          cls: 'amdd-cat-student',
+          empty: 'PhD, MSc, and BSc student profiles are currently being added. Interested in joining AMDD?'
+        },
+        {
+          id: 'alumni',
+          label: 'Former Members & Alumni',
+          short: 'Alumni',
+          desc: 'Graduated researchers and past contributors of the group',
+          dot: '#64748B',
+          cls: 'amdd-cat-alumni',
+          empty: 'Former group members and alumni will be listed here.'
+        }
+      ];
+
+      var CAT_BY_ID = {};
+      var CAT_ORDER = {};
+      CATEGORIES.forEach(function (c, idx) {
+        CAT_BY_ID[c.id] = c;
+        CAT_ORDER[c.id] = idx;
+      });
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normUrl(u) {
+        var s = String(u || '').trim();
+        if (!s) return '';
+        if (/^(https?:|mailto:|\/|#)/i.test(s)) return s;
+        return '/' + s;
+      }
+
+      function initials(name) {
+        var clean = String(name || '').replace(/^(Dr\.|Prof\.|Mr\.|Ms\.)\s+/i, '').trim();
+        var parts = clean.split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'AM';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function renderCard(m, cat) {
+        var c = cat || CAT_BY_ID[m.category] || CATEGORIES[2];
+        var profileUrl = normUrl(m.profile);
+        var photoUrl = normUrl(m.photo);
+        var hasProfile = Boolean(profileUrl);
+        var ini = initials(m.name);
+
+        var avatarHtml = photoUrl
+          ? '<img src="' + esc(photoUrl) + '" alt="' + esc(m.name) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">' +
+            '<span class="amdd-mem-initials" style="display:none">' + esc(ini) + '</span>'
+          : '<span class="amdd-mem-initials">' + esc(ini) + '</span>';
+
+        var chipsHtml = '';
+        if (Array.isArray(m.responsibilities) && m.responsibilities.length) {
+          chipsHtml = '<div class="amdd-mem-chips">' +
+            m.responsibilities.map(function (r) {
+              return '<span class="amdd-mem-chip">' + esc(r) + '</span>';
+            }).join('') +
+            '</div>';
+        }
+
+        var links = [];
+        if (m.email) {
+          links.push('<a href="mailto:' + esc(m.email) + '" class="amdd-mem-link-pill">Email</a>');
+        }
+        if (m.scholar) {
+          links.push('<a href="' + esc(m.scholar) + '" target="_blank" rel="noopener" class="amdd-mem-link-pill">Scholar ↗</a>');
+        }
+        if (m.orcid) {
+          links.push('<a href="' + esc(m.orcid) + '" target="_blank" rel="noopener" class="amdd-mem-link-pill">ORCID ↗</a>');
+        }
+
+        var footRight = hasProfile
+          ? '<a href="' + esc(profileUrl) + '" class="amdd-mem-profile-cta">Profile →</a>'
+          : '';
+
+        return (
+          '<article class="amdd-mem-card ' + c.cls + ' cat-' + esc(c.id) + (hasProfile ? ' is-clickable' : '') + '"' +
+          (hasProfile ? ' data-profile="' + esc(profileUrl) + '" tabindex="0"' : '') + '>' +
+            '<div>' +
+              '<div class="amdd-mem-top">' +
+                '<div class="amdd-mem-avatar-wrap">' + avatarHtml + '</div>' +
+                '<div class="amdd-mem-top-meta">' +
+                  '<div class="amdd-mem-badge">' + esc(m.badge || c.short) + '</div>' +
+                  '<h4 class="amdd-mem-name">' + esc(m.name) + '</h4>' +
+                  (m.role ? '<p class="amdd-mem-role">' + esc(m.role) + '</p>' : '') +
+                '</div>' +
+              '</div>' +
+              chipsHtml +
+              (m.topic ? '<p class="amdd-mem-topic">' + esc(m.topic) + '</p>' : '') +
+            '</div>' +
+            ((links.length || footRight)
+              ? '<div class="amdd-mem-foot"><div class="amdd-mem-links">' + links.join('') + '</div>' + footRight + '</div>'
+              : '') +
+          '</article>'
+        );
+      }
+
+      function bindCardClicks(container) {
+        container.querySelectorAll('.amdd-mem-card.is-clickable').forEach(function (card) {
+          card.addEventListener('click', function (e) {
+            if (e.target.closest('a, button')) return;
+            var url = card.getAttribute('data-profile');
+            if (url) window.location.href = url;
+          });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target.closest('a, button')) return;
+              e.preventDefault();
+              var url = card.getAttribute('data-profile');
+              if (url) window.location.href = url;
+            }
+          });
+        });
+      }
+
+      roots.forEach(function (root) {
+        if (root.dataset.amddInit === '1') return;
+        root.dataset.amddInit = '1';
+
+        var mode = root.getAttribute('data-mode') || 'home';
+
+        var groupPhotoHtml =
+          '<div class="amdd-group-photo">' +
+            '<img src="/uploads/group-photo.jpg" alt="AMDD Research Group Photo" onerror="this.closest(\'.amdd-group-photo\').style.display=\'none\'">' +
+            '<div class="amdd-group-photo-cap">AMDD Research Group · Shiraz University</div>' +
+          '</div>';
+
+        /* ── حالت صفحه اصلی: یک ردیف کارتی کنار هم بدون تب و بخش‌بندی ── */
+        if (mode === 'home') {
+          var sortedMembers = ALL_MEMBERS.slice().sort(function (a, b) {
+            var oa = CAT_ORDER.hasOwnProperty(a.category) ? CAT_ORDER[a.category] : 99;
+            var ob = CAT_ORDER.hasOwnProperty(b.category) ? CAT_ORDER[b.category] : 99;
+            return oa - ob;
+          });
+
+          var cardsHtml = sortedMembers.map(function (m) {
+            return renderCard(m, CAT_BY_ID[m.category]);
+          }).join('');
+
+          root.innerHTML =
+            '<div class="amdd-mem-sec alt">' +
+              '<div class="amdd-mem-wrap">' +
+                '<div class="amdd-mem-head">' +
+                  '<div>' +
+                    '<div class="amdd-mem-eyebrow">People · AMDD Group</div>' +
+                    '<h2 class="amdd-mem-h2">Members &amp; Research Team</h2>' +
+                    '<p class="amdd-mem-sub">Our group brings together faculty, postdoctoral fellows, and PhD, MSc, and BSc students working across simulation, AI, and experiment.</p>' +
+                  '</div>' +
+                  '<div class="amdd-mem-head-actions">' +
+                    '<div class="amdd-mem-nav-btns">' +
+                      '<button type="button" class="amdd-mem-nav-btn" data-dir="-1" aria-label="Previous members">&#8249;</button>' +
+                      '<button type="button" class="amdd-mem-nav-btn" data-dir="1" aria-label="Next members">&#8250;</button>' +
+                    '</div>' +
+                    '<a href="/members/" class="amdd-mem-all-btn">Full Members Directory →</a>' +
+                  '</div>' +
+                '</div>' +
+                groupPhotoHtml +
+                '<div class="amdd-mem-row">' + cardsHtml + '</div>' +
+              '</div>' +
+            '</div>';
+
+          bindCardClicks(root);
+
+          var rowEl = root.querySelector('.amdd-mem-row');
+          var navBox = root.querySelector('.amdd-mem-nav-btns');
+          function updateNavVisibility() {
+            if (!rowEl || !navBox) return;
+            var hasOverflow = rowEl.scrollWidth > rowEl.clientWidth + 6;
+            navBox.classList.toggle('is-visible', hasOverflow);
+          }
+          if (rowEl && navBox) {
+            navBox.querySelectorAll('.amdd-mem-nav-btn').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var dir = Number(btn.getAttribute('data-dir') || 1);
+                var step = Math.max(320, Math.round(rowEl.clientWidth * 0.72));
+                rowEl.scrollBy({ left: dir * step, behavior: 'smooth' });
+              });
+            });
+            updateNavVisibility();
+            window.addEventListener('resize', updateNavVisibility);
+          }
+          return;
+        }
+
+        /* ── حالت صفحه کامل (/members/): تب‌های فیلتر + بخش‌بندی ۴گانه ── */
+        var activeFilter = 'all';
+
+        function renderFull() {
+          var counts = { all: ALL_MEMBERS.length };
+          CATEGORIES.forEach(function (c) {
+            counts[c.id] = ALL_MEMBERS.filter(function (m) { return m.category === c.id; }).length;
+          });
+
+          var tabsHtml = '<div class="amdd-mem-tabs" role="tablist">' +
+            '<button type="button" role="tab" aria-selected="' + (activeFilter === 'all') + '" class="amdd-mem-tab' + (activeFilter === 'all' ? ' is-active' : '') + '" data-filter="all">' +
+              'All Members <span class="amdd-mem-tab-count">' + counts.all + '</span>' +
+            '</button>' +
+            CATEGORIES.map(function (c) {
+              var isAct = activeFilter === c.id;
+              return '<button type="button" role="tab" aria-selected="' + isAct + '" class="amdd-mem-tab' + (isAct ? ' is-active' : '') + '" data-filter="' + c.id + '">' +
+                '<span class="amdd-mem-tab-dot" style="background:' + c.dot + '"></span>' +
+                esc(c.short) +
+                ' <span class="amdd-mem-tab-count">' + counts[c.id] + '</span>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+
+          var visibleCats = activeFilter === 'all'
+            ? CATEGORIES
+            : CATEGORIES.filter(function (c) { return c.id === activeFilter; });
+
+          var groupsHtml = visibleCats.map(function (cat) {
+            var list = ALL_MEMBERS.filter(function (m) { return m.category === cat.id; });
+            var bodyHtml = '';
+            if (list.length) {
+              var gridClass = 'amdd-mem-grid' + (list.length === 1 && cat.id === 'leader' ? ' is-single' : '');
+              bodyHtml = '<div class="' + gridClass + '">' + list.map(function (m) { return renderCard(m, cat); }).join('') + '</div>';
+            } else {
+              var joinBtn = cat.id === 'student'
+                ? '<a href="/contact/" class="amdd-mem-link-pill">Open Positions &amp; Contact →</a>'
+                : '';
+              bodyHtml = '<div class="amdd-mem-empty"><span>' + esc(cat.empty) + '</span>' + joinBtn + '</div>';
+            }
+
+            return (
+              '<div class="amdd-mem-group ' + cat.cls + '">' +
+                '<div class="amdd-mem-group-head">' +
+                  '<div>' +
+                    '<h3 class="amdd-mem-group-title">' + esc(cat.label) + '</h3>' +
+                    '<p class="amdd-mem-group-desc">' + esc(cat.desc) + '</p>' +
+                  '</div>' +
+                '</div>' +
+                bodyHtml +
+              '</div>'
+            );
+          }).join('');
+
+          root.innerHTML =
+            '<div class="amdd-mem-sec">' +
+              '<div class="amdd-mem-wrap">' +
+                groupPhotoHtml +
+                tabsHtml +
+                groupsHtml +
+              '</div>' +
+            '</div>';
+
+          root.querySelectorAll('.amdd-mem-tab').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              activeFilter = btn.getAttribute('data-filter') || 'all';
+              renderFull();
+            });
+          });
+
+          bindCardClicks(root);
+        }
+
+        renderFull();
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAmddMembers);
+    } else {
+      initAmddMembers();
+    }
+  })();
+</script>

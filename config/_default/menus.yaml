@@ -1,28 +1,30 @@
 main:
-  - name: Vision
-    url: /#vision
-    weight: 10
   - name: Research
-    url: /#research
-    weight: 20
+    url: research/
+    weight: 10
   - name: Publications
     url: publications/
+    weight: 20
+  - identifier: centers
+    name: Centers
     weight: 30
+  - name: Lab
+    url: lab/
+    parent: centers
+    weight: 10
+  - name: HPC
+    url: hpc/
+    parent: centers
+    weight: 20
   - name: Members
     url: /#members
     weight: 40
-  - name: Lab & HPC
-    url: lab/
-    weight: 50
-  - name: Teaching
+  - name: Courses
     url: teaching/
-    weight: 60
-  - name: News
+    weight: 50
+  - name: Events
     url: /#news
-    weight: 70
-  - name: Group Leader
-    url: experience/
-    weight: 80
+    weight: 60
   - name: Contact
     url: contact/
-    weight: 90
+    weight: 70

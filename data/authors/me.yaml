@@ -7,102 +7,71 @@ name:
   given: Mansour
   family: Kanani
 
-status:
-  icon: "☀️"
+role: Assistant Professor · Group Leader, Solar Cells Lab & MHPC Center Director
 
-role: Assistant Professor, Materials Physics & Advanced Simulations
-
-bio: |
-  Mansour Kanani is an Assistant Professor in the Department of Materials Science
-  and Engineering at Shiraz University, Iran. He leads the Fabrication and Analysis 
-  of Solar Cells laboratory and directs the Materials High-Performance Computing
-  Center. His research combines first-principles and atomistic simulation with
-  experiment to design materials for solar cells, sensors and energy storage.
+bio: >-
+  Assistant Professor of Materials Physics and Advanced Simulations at Shiraz University,
+  leading the AMDD group, the Fabrication & Analysis of Solar Cells Laboratory, and the
+  Materials High-Performance Computing Center (MHPC).
 
 affiliations:
-  - name: Shiraz University
+  - name: Department of Materials Science and Engineering, Shiraz University
     url: https://cme.shirazu.ac.ir/en/~kanani
 
 links:
+  - icon: at-symbol
+    url: 'mailto:mkanani@shirazu.ac.ir'
+    label: E-mail
   - icon: academicons/google-scholar
-    url: https://scholar.google.com/citations?user=tatVx3MAAAAJ
+    url: 'https://scholar.google.com/citations?user=tatVx3MAAAAJ&hl=en'
     label: Google Scholar
   - icon: academicons/orcid
-    url: https://orcid.org/0000-0001-8764-3655
+    url: 'https://orcid.org/0000-0001-8764-3655'
     label: ORCID
-  - icon: hero/globe-alt
-    url: https://cme.shirazu.ac.ir/en/~kanani
-    label: University page
-  # TODO: add your email:
-  - icon: at-symbol
-    url: mailto:mkanani@shirazu.ac.ir
-    label: E-mail
+  - icon: hero/user-circle
+    url: '/members/kanani/'
+    label: Full Profile
 
 interests:
-  - Density Functional Theory
-  - Perovskite and Thin-Film Solar Cells
-  - Atomistic and Multiscale Simulation
-  - Semiconductor Materials and Sensors
-  - Li-ion Battery Cathodes
+  - Perovskite & Tandem Solar Cells
+  - First-Principles DFT & Multiscale Atomistic Simulation
+  - Scientific AI & Data-Driven Materials Discovery
+  - Thin-Film Fabrication & Optoelectronic Characterization
+  - Gas Sensors, Li-Ion Cathodes & CO₂ Capture Materials
 
 education:
-  - degree: PhD, Materials Simulation
+  - degree: PhD in Materials Simulation
     institution: Ruhr University Bochum (ICAMS), Germany
-    start: 2011-06-01
-    end: 2015-10-19
-  - degree: MSc, Materials Science and Engineering
+    date_start: '2011-06-01'
+    date_end: '2015-10-01'
+  - degree: MSc in Materials Science and Engineering
     institution: Shiraz University, Iran
-    start: 2006-01-01
-    end: 2009-12-31
-  # TODO: add BSc if you want it shown
+    date_start: '2006-09-01'
+    date_end: '2009-09-01'
+  - degree: BSc in Materials Science and Engineering
+    institution: Shiraz University, Iran
+    date_start: '2002-09-01'
+    date_end: '2006-09-01'
 
-experience:
-  - role: Assistant Professor
-    org: Shiraz University, Materials Science and Engineering
-    start: 2017-09-10
-    summary: |
-      Leads the Fabrication and Analysis of Solar Cells lab and the Materials
-      High-Performance Computing Center.
-  - role: Visiting International Professor
-    org: ICAMS, Ruhr University Bochum, Germany
-    start: 2021-09-01
-    end: 2021-10-01
-  - role: Postdoctoral Researcher
-    org: Shiraz University
-    start: 2016-01-01
-    end: 2017-09-09
-  - role: Research Assistant
-    org: ICAMS, Ruhr University Bochum, Germany
-    start: 2012-01-01
-    end: 2015-12-31
-  - role: Invited Researcher
-    org: Imperial College London, Materials Theory and Simulation
-    start: 2014-01-20
-    end: 2014-02-20
-
-# TODO: adjust levels (1-5) and items to your own view
-skills:
-  - name: Simulation
-    items:
-      - label: DFT (Quantum ESPRESSO, VASP)
-        level: 5
-      - label: Molecular Dynamics (LAMMPS)
-        level: 4
-      - label: Device Modelling (COMSOL, SCAPS)
-        level: 4
-  - name: Computing
-    items:
-      - label: Python
-        level: 4
-      - label: HPC / Slurm administration
-        level: 4
-
-languages:
-  - name: Persian
-    level: 5
-    label: Native
-  - name: English
-    level: 4
-    label: Fluent
-
-awards: []
+work:
+  - position: Assistant Professor & Group Leader (AMDD)
+    company_name: Department of Materials Science and Engineering, Shiraz University
+    date_start: '2017-09-01'
+    date_end: ''
+    summary: Directs the Fabrication & Analysis of Solar Cells Laboratory and the Materials High-Performance Computing Center (MHPC).
+  - position: Visiting International Professor
+    company_name: ICAMS, Ruhr University Bochum, Germany
+    date_start: '2021-09-01'
+    date_end: '2021-10-01'
+  - position: Postdoctoral Researcher
+    company_name: Shiraz University
+    date_start: '2016-01-01'
+    date_end: '2017-09-01'
+  - position: Invited Researcher
+    company_name: Imperial College London (Materials Theory & Simulation)
+    date_start: '2014-01-01'
+    date_end: '2014-02-01'
+  - position: Research Assistant
+    company_name: ICAMS, Ruhr University Bochum, Germany
+    date_start: '2012-01-01'
+    date_end: '2015-12-01'

@@ -1,0 +1,68 @@
+schema: hugoblox/author/v1
+slug: moaddeli
+is_owner: false
+
+name:
+  display: Dr. Mohammad Moaddeli
+  given: Mohammad
+  family: Moaddeli
+
+role: Postdoctoral Researcher · MHPC Technical Manager & Solar Cells Lab Executive Manager
+
+bio: >-
+  Postdoctoral Researcher in the Department of Materials Science and Engineering at Shiraz University,
+  serving as Technical Manager of the Materials High-Performance Computing Center (MHPC) and Executive
+  Manager of the Fabrication & Analysis of Solar Cells Laboratory.
+
+affiliations:
+  - name: Department of Materials Science and Engineering, Shiraz University
+    url: https://shirazu.ac.ir/
+
+links:
+  - icon: at-symbol
+    url: 'mailto:m.moaddeli@shirazu.ac.ir'
+    label: E-mail
+  - icon: academicons/google-scholar
+    url: 'https://scholar.google.com/citations?user=b2dtWOEAAAAJ&hl=en'
+    label: Google Scholar
+  - icon: hero/user-circle
+    url: '/members/moaddeli/'
+    label: Full Profile
+
+interests:
+  - Perovskite & Silicon Tandem Solar Cells
+  - Density Functional Theory (DFT) & First-Principles Modelling
+  - High-Performance Computing (HPC) & Slurm Cluster Administration
+  - Scientific AI & Machine Learning for Materials Discovery
+  - Thin-Film Deposition & Optoelectronic Characterization
+
+education:
+  - degree: PhD in Theoretical Solid-State Physics
+    institution: Shahid Chamran University of Ahvaz
+    date_start: '2011-09-01'
+    date_end: '2016-05-01'
+  - degree: MSc in Solid-State Physics
+    institution: University of Sistan and Baluchestan
+    date_start: '2008-09-01'
+    date_end: '2011-05-01'
+  - degree: BSc in Physics
+    institution: University of Birjand
+    date_start: '2003-09-01'
+    date_end: '2008-01-01'
+
+work:
+  - position: Postdoctoral Researcher
+    company_name: Department of Materials Science and Engineering, Shiraz University
+    date_start: '2019-02-01'
+    date_end: '2026-09-01'
+    summary: Combined DFT, machine learning, and experimental research on perovskite and tandem solar cells.
+  - position: Technical Manager — Materials High-Performance Computing Center (MHPC)
+    company_name: Shiraz University
+    date_start: '2020-01-01'
+    date_end: ''
+    summary: Architecture, Linux/Slurm administration, scientific code compilation, and user consultation.
+  - position: Executive Manager — Fabrication & Analysis of Solar Cells Laboratory
+    company_name: Shiraz University
+    date_start: '2020-01-01'
+    date_end: ''
+    summary: Executive management of thin-film deposition (PVD, glovebox) and optoelectronic characterization workflows.

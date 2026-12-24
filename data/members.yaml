@@ -1,0 +1,57 @@
+# دسته‌بندی مجاز برای فیلد category:
+# leader  -> مدیر گروه (Group Leader)
+# postdoc -> محققان پسادکتری و دارای مسئولیت در گروه (Postdocs & Facility Managers)
+# student -> دانشجویان دکتری، کارشناسی ارشد و کارشناسی (PhD, MSc & BSc Students)
+# alumni  -> اعضای پیشین / جداشده از گروه (Alumni / Former Members)
+
+members:
+  - name: Dr. Mansour Kanani
+    category: leader
+    badge: Group Leader
+    role: Assistant Professor · Materials Physics & Advanced Simulations
+    responsibilities:
+      - Solar Cells Lab Director
+      - MHPC Center Director
+    topic: First-principles DFT, multiscale simulation, perovskite/tandem solar cells & scientific AI
+    photo: /uploads/profile.jpg
+    profile: /members/kanani/
+    email: mkanani@shirazu.ac.ir
+    scholar: https://scholar.google.com/citations?user=tatVx3MAAAAJ&hl=en
+    orcid: https://orcid.org/0000-0001-8764-3655
+
+  - name: Dr. Mohammad Moaddeli
+    category: postdoc
+    badge: Postdoctoral Researcher
+    role: Postdoctoral Researcher · Theoretical Solid-State Physics
+    responsibilities:
+      - MHPC Technical Manager
+      - Solar Cells Lab Executive Manager
+    topic: Perovskite–silicon tandem solar cells, DFT, ML virtual labs & HPC cluster administration
+    photo: /uploads/moaddeli.jpg
+    profile: /members/moaddeli/
+    email: m.moaddeli@shirazu.ac.ir
+    scholar: https://scholar.google.com/citations?user=b2dtWOEAAAAJ&hl=en
+
+  # ────────────────────────────────────────────────────────────────────
+  # الگوی آماده برای افزودن دانشجو (علامت # ابتدای خط‌ها را بردارید):
+  # ────────────────────────────────────────────────────────────────────
+  # - name: Ali Rezaei
+  #   category: student
+  #   badge: PhD Candidate          # یا: MSc Student  /  BSc Student
+  #   role: Department of Materials Science & Engineering
+  #   topic: DFT and machine-learning potentials for halide perovskite interfaces
+  #   photo: /uploads/ali-rezaei.jpg
+  #   profile: /members/ali-rezaei/ # اختیاری: اگر هنوز صفحه پروفایل ندارد، این خط را حذف کنید
+  #   email: a.rezaei@shirazu.ac.ir
+  #   scholar: ""
+
+  # ────────────────────────────────────────────────────────────────────
+  # الگوی آماده برای اعضای پیشین / Alumni (علامت # را بردارید):
+  # ────────────────────────────────────────────────────────────────────
+  # - name: Sara Ahmadi
+  #   category: alumni
+  #   badge: Former MSc · 2024
+  #   role: MSc Thesis on Perovskite Solar Cell Simulation
+  #   topic: Currently PhD researcher in Photovoltaics
+  #   photo: ""
+  #   email: ""
