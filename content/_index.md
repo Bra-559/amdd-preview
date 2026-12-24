@@ -278,7 +278,7 @@ sections:
   - block: collection
     id: news
     content:
-      title: Events & News
+      title: 'Events'
       page_type: blog
       count: 3
       order: desc

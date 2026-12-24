@@ -1,4 +1,4 @@
 ---
-title: Blog
+title: 'Events'
 view: article-grid
 ---
