@@ -1,4 +1,4 @@
-﻿---
+---
 title: ''
 summary: ''
 date: 2026-10-04
@@ -78,11 +78,11 @@ sections:
         <div class="amdd-hero-in">
         <div class="amdd-hero-copy">
         <div>
-        <div class="amdd-eyebrow-dark">Department of Materials Science &amp; Engineering Â· Shiraz University</div>
+        <div class="amdd-eyebrow-dark">Department of Materials Science &amp; Engineering · Shiraz University</div>
         <h1 class="amdd-h1">Investigating, designing and discovering next-generation advanced materials through computation, experiments and AI.</h1>
         <p class="amdd-lead">We unite first-principles quantum theory, multiscale atomistic simulation, laboratory fabrication, and data-driven scientific AI to accelerate materials discovery. Lighting up the scientific pathway.</p>
         <div class="amdd-actions">
-        <a href="#vision" class="amdd-btn-primary">Our Vision â†“</a>
+        <a href="#vision" class="amdd-btn-primary">Our Vision ↓</a>
         </div>
         </div>
         <div class="amdd-leader">
@@ -90,16 +90,16 @@ sections:
         <div>
         <div class="amdd-leader-role">Group Leader</div>
         <div class="amdd-leader-name">Dr. Mansour Kanani</div>
-        <div class="amdd-leader-meta">Assistant Professor, Materials Physics &amp; Advanced Simulations Â· <a href="/members/kanani/">Profile â†’</a></div>
+        <div class="amdd-leader-meta">Assistant Professor, Materials Physics &amp; Advanced Simulations · <a href="/members/kanani/">Profile →</a></div>
         </div>
         </div>
         </div>
         <div class="amdd-viz-stage" aria-label="Interactive 3D visualization of Advanced Materials Discovery: Computational, Simulation, Experimental, and Scientific AI">
         <canvas id="amdd-hero-canvas"></canvas>
-        <div class="amdd-pill amdd-p-tl"><div class="amdd-pill-t"><span class="amdd-dot teal"></span>Multiscale Computational</div><div class="amdd-pill-s">DFT / COMSOL / SCAPS-1D Â· Quantum Theory</div></div>
-        <div class="amdd-pill amdd-p-tr"><div class="amdd-pill-t"><span class="amdd-dot gold"></span>Simulation</div><div class="amdd-pill-s">MD &amp; MC Â· Multiscale Modeling</div></div>
-        <div class="amdd-pill amdd-p-bl"><div class="amdd-pill-t"><span class="amdd-dot teal"></span>Experimental</div><div class="amdd-pill-s">Synthesis Â· Characterization</div></div>
-        <div class="amdd-pill amdd-p-br"><div class="amdd-pill-t"><span class="amdd-dot gold"></span>Scientific AI</div><div class="amdd-pill-s">ML / DL / LLM Â· Data Discovery</div></div>
+        <div class="amdd-pill amdd-p-tl"><div class="amdd-pill-t"><span class="amdd-dot teal"></span>Multiscale Computational</div><div class="amdd-pill-s">DFT / COMSOL / SCAPS-1D · Quantum Theory</div></div>
+        <div class="amdd-pill amdd-p-tr"><div class="amdd-pill-t"><span class="amdd-dot gold"></span>Simulation</div><div class="amdd-pill-s">MD &amp; MC · Multiscale Modeling</div></div>
+        <div class="amdd-pill amdd-p-bl"><div class="amdd-pill-t"><span class="amdd-dot teal"></span>Experimental</div><div class="amdd-pill-s">Synthesis · Characterization</div></div>
+        <div class="amdd-pill amdd-p-br"><div class="amdd-pill-t"><span class="amdd-dot gold"></span>Scientific AI</div><div class="amdd-pill-s">ML / DL / LLM · Data Discovery</div></div>
         </div>
         </div>
         </div>
@@ -167,7 +167,7 @@ sections:
         <div class="amdd-body">
         <div class="amdd-title"><a href="research/">Computational Materials Science</a></div>
         <p class="amdd-desc">Electronic structure, defects, interfaces and atomistic dynamics of semiconductors and functional alloys.</p>
-        <a href="research/" class="amdd-link">Explore â†’</a>
+        <a href="research/" class="amdd-link">Explore →</a>
         </div>
         </div>
         <div class="amdd-card">
@@ -175,7 +175,7 @@ sections:
         <div class="amdd-body">
         <div class="amdd-title"><a href="research/">Fabrication &amp; Characterization</a></div>
         <p class="amdd-desc">Synthesis and experimental analysis of thin films, gas sensors and energy-storage electrode materials.</p>
-        <a href="research/" class="amdd-link">Explore â†’</a>
+        <a href="research/" class="amdd-link">Explore →</a>
         </div>
         </div>
         <div class="amdd-card">
@@ -183,7 +183,7 @@ sections:
         <div class="amdd-body">
         <div class="amdd-title"><a href="research/">Data-Driven &amp; AI Methods</a></div>
         <p class="amdd-desc">Machine-learned interatomic potentials and high-throughput screening workflows complementing physics-based models.</p>
-        <a href="research/" class="amdd-link">Explore â†’</a>
+        <a href="research/" class="amdd-link">Explore →</a>
         </div>
         </div>
         <div class="amdd-card">
@@ -191,7 +191,7 @@ sections:
         <div class="amdd-body">
         <div class="amdd-title"><a href="research/">Photovoltaics &amp; Optoelectronics</a></div>
         <p class="amdd-desc">Perovskite and tandem solar cells, from band-gap engineering and thermal management to full device simulation.</p>
-        <a href="research/" class="amdd-link">Explore â†’</a>
+        <a href="research/" class="amdd-link">Explore →</a>
         </div>
         </div>
         </div>
@@ -225,7 +225,7 @@ sections:
         <span class="amdd-chip">Hall-Effect</span>
         </div>
         </div>
-        <a href="lab/" class="amdd-link">Explore Solar Cells Lab â†’</a>
+        <a href="lab/" class="amdd-link">Explore Solar Cells Lab →</a>
         </div>
         <div class="amdd-panel accent">
         <div>
@@ -241,7 +241,7 @@ sections:
         <span class="amdd-chip">COMSOL</span>
         </div>
         </div>
-        <a href="hpc/" class="amdd-link">Explore MHPC Cluster â†’</a>
+        <a href="hpc/" class="amdd-link">Explore MHPC Cluster →</a>
         </div>
         </div>
         </div>
