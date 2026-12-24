@@ -1,0 +1,108 @@
+# ==============================================================================
+# AMDD Research Projects & Open Positions
+# ------------------------------------------------------------------------------
+# برای افزودن پروژه جدید، یک بلوک زیر بخش projects کپی کنید.
+# مقادیر مجاز برای pillar:
+#   computational | fabrication | data-driven | photovoltaics
+# مقادیر مجاز برای status در open_positions:
+#   Open | Closed
+# ==============================================================================
+
+projects:
+  - title: "Perovskite / Silicon & CZTSSe Tandem Solar Cells"
+    pillar: photovoltaics
+    pillar_label: "Photovoltaics & Optoelectronics"
+    status: "Active"
+    image: "/uploads/research-pv.jpg?v=2"
+    summary: "Coupled optical (transfer-matrix), electrical (SCAPS-1D), and thermal management modeling alongside low-temperature green fabrication of high-cesium perovskite absorbers for high-efficiency tandem architectures."
+    tags:
+      - "SCAPS-1D"
+      - "Transfer Matrix"
+      - "Thermal Analysis"
+      - "Thin-Film Lab"
+    lead: "Dr. Mansour Kanani & Dr. Mohammad Moaddeli"
+    link: "/publications/"
+
+  - title: "AI-Driven Screening & Machine-Learning Interatomic Potentials"
+    pillar: data-driven
+    pillar_label: "Data-Driven & AI Methods"
+    status: "Active"
+    image: "/uploads/research-data.jpg?v=2"
+    summary: "Building curated photovoltaic materials databases, MLIP-accelerated molecular dynamics workflows, and data-driven virtual laboratories to rapidly screen absorber candidates and predict stability."
+    tags:
+      - "MLIP"
+      - "Scientific AI"
+      - "High-Throughput Screening"
+      - "Python"
+    lead: "Dr. Mansour Kanani & Dr. Mohammad Moaddeli"
+    link: "/hpc/"
+
+  - title: "DFT-Guided Design of Nanostructured Gas Sensors"
+    pillar: fabrication
+    pillar_label: "Fabrication & Characterization"
+    status: "Active"
+    image: "/uploads/research-fabrication.jpg?v=2"
+    summary: "Joint first-principles adsorption analysis and experimental testing of noble-metal decorated ZnO nanowires and PtS-decorated WS₂ microflakes for selective room-temperature detection of NO₂ and NH₃."
+    tags:
+      - "DFT Adsorption"
+      - "ZnO / WS₂"
+      - "Gas Sensing"
+      - "Experiment + Theory"
+    lead: "Dr. Mansour Kanani"
+    link: "/lab/"
+
+  - title: "Co-Doped Li-Ion Cathodes & Biphasic Solvents for CO₂ Capture"
+    pillar: computational
+    pillar_label: "Computational Materials Science"
+    status: "Active"
+    image: "/uploads/research-computational.jpg?v=2"
+    summary: "Hubbard-U corrected DFT calculations of Na/Y co-doped layered oxide cathodes (NCA) and classical molecular dynamics simulations with experimental verification for phase-separating CO₂ capture solvents."
+    tags:
+      - "DFT+U"
+      - "Molecular Dynamics"
+      - "Li-Ion Batteries"
+      - "CO₂ Capture"
+    lead: "Dr. Mansour Kanani"
+    link: "/publications/"
+
+open_positions:
+  - title: "Machine-Learning Potentials for Halide Perovskite Interfaces & Stability"
+    level: "PhD / MSc Thesis"
+    pillar: "Data-Driven & AI"
+    status: "Open"
+    summary: "Develop and validate machine-learning interatomic potentials (MLIP) trained on DFT datasets to simulate ion migration, phase transitions, and defect dynamics at perovskite interfaces."
+    requirements:
+      - "Background in Materials Science, Physics, or Chemistry"
+      - "Familiarity with Python and Linux command line"
+      - "Interest in DFT (Quantum ESPRESSO) or ML frameworks"
+    contact_subject: "Application: MLIP for Perovskite Interfaces"
+
+  - title: "Optoelectronic & Thermal Modeling of Perovskite–Silicon Tandem Solar Cells"
+    level: "MSc Thesis"
+    pillar: "Photovoltaics"
+    status: "Open"
+    summary: "Combine optical transfer-matrix calculations, SCAPS-1D device simulation, and thermal analysis to optimize layer stacks and minimize efficiency losses in tandem photovoltaics."
+    requirements:
+      - "Solid fundamentals in Semiconductor Physics or Materials Science"
+      - "Experience with MATLAB, Python, or SCAPS-1D (preferred)"
+    contact_subject: "Application: Tandem Solar Cell Modeling"
+
+  - title: "Thin-Film Deposition & Characterization of Photovoltaic & Sensing Layers"
+    level: "MSc / BSc Thesis"
+    pillar: "Fabrication & Lab"
+    status: "Open"
+    summary: "Hands-on experimental fabrication of thin-film absorber, transport, or sensing layers via PVD and magnetron sputtering, followed by PL, Hall-effect, and sun-simulator evaluation."
+    requirements:
+      - "Strong motivation for experimental laboratory work"
+      - "Coursework in Solid-State Materials or Thin Films"
+    contact_subject: "Application: Solar Cells Lab Thesis"
+
+  - title: "First-Principles DFT Study of 2D Materials & Functional Interfaces"
+    level: "BSc / MSc Thesis"
+    pillar: "Computational"
+    status: "Open"
+    summary: "Perform quantum-mechanical simulations on Shiraz University's MHPC cluster to investigate electronic band structures, point defects, and surface adsorption mechanisms."
+    requirements:
+      - "Interest in Quantum Mechanics and Solid-State Physics"
+      - "Willingness to learn HPC workflows (Slurm, Quantum ESPRESSO)"
+    contact_subject: "Application: DFT & Functional Interfaces"

@@ -1,0 +1,156 @@
+{{- with hugo.Data.research -}}
+<meta id="amdd-research-data" name="amdd-research-data" content="{{ . | jsonify }}">
+<meta id="amdd-research-base" name="amdd-research-base" content="{{ site.Home.RelPermalink }}">
+<script>
+(function () {
+  var baseEl = document.getElementById("amdd-research-base");
+  var BASE = baseEl ? (baseEl.getAttribute("content") || "/") : "/";
+  if (!BASE) BASE = "/";
+  if (BASE.charAt(BASE.length - 1) !== "/") BASE += "/";
+
+  function resolvePath(p) {
+    if (!p || typeof p !== "string") return "";
+    if (/^(https?:|mailto:|#)/i.test(p)) return p;
+    if (BASE !== "/" && p.indexOf(BASE) === 0) return p;
+    if (p.charAt(0) === "/") return BASE + p.slice(1);
+    return BASE + p;
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function initResearch() {
+    var dataEl = document.getElementById("amdd-research-data");
+    if (!dataEl) return;
+    var data;
+    try {
+      data = JSON.parse(dataEl.getAttribute("content") || "{}");
+    } catch (e) {
+      return;
+    }
+
+    var projRoot = document.getElementById("amdd-projects-root");
+    if (projRoot && Array.isArray(data.projects)) {
+      var projects = data.projects;
+      var filters = [
+        { key: "all", label: "All Projects" },
+        { key: "photovoltaics", label: "Photovoltaics" },
+        { key: "computational", label: "Computational" },
+        { key: "fabrication", label: "Fabrication & Lab" },
+        { key: "data-driven", label: "Data-Driven & AI" }
+      ];
+      var activeFilter = "all";
+
+      function renderProjects() {
+        var counts = { all: projects.length };
+        projects.forEach(function (p) {
+          var k = p.pillar || "other";
+          counts[k] = (counts[k] || 0) + 1;
+        });
+
+        var tabsHtml = '<div class="amdd-r-tabs">';
+        filters.forEach(function (f) {
+          var c = counts[f.key] || 0;
+          if (f.key !== "all" && c === 0) return;
+          var cls = "amdd-r-tab" + (activeFilter === f.key ? " active" : "");
+          tabsHtml += '<button type="button" class="' + cls + '" data-filter="' + f.key + '">'
+            + esc(f.label) + '<span class="amdd-r-count">' + c + '</span></button>';
+        });
+        tabsHtml += "</div>";
+
+        var filtered = activeFilter === "all"
+          ? projects
+          : projects.filter(function (p) { return p.pillar === activeFilter; });
+
+        var cardsHtml = '<div class="amdd-r-proj-grid">';
+        filtered.forEach(function (p) {
+          var imgSrc = resolvePath(p.image);
+          var linkHref = resolvePath(p.link);
+          var tagsHtml = "";
+          if (Array.isArray(p.tags) && p.tags.length) {
+            tagsHtml = '<div class="amdd-r-chips">' + p.tags.map(function (t) {
+              return '<span class="amdd-r-chip">' + esc(t) + "</span>";
+            }).join("") + "</div>";
+          }
+
+          cardsHtml += '<article class="amdd-r-proj-card">';
+          if (imgSrc) {
+            cardsHtml += '<div class="amdd-r-proj-img">'
+              + '<img src="' + esc(imgSrc) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'">'
+              + '<span class="amdd-r-pillar-badge">' + esc(p.pillar_label || p.pillar) + "</span>"
+              + "</div>";
+          }
+          cardsHtml += '<div class="amdd-r-proj-body">'
+            + '<div class="amdd-r-proj-top">'
+            + '<span class="amdd-r-status">' + esc(p.status || "Active") + "</span>"
+            + (p.lead ? '<span class="amdd-r-lead">' + esc(p.lead) + "</span>" : "")
+            + "</div>"
+            + '<h3 class="amdd-r-card-title">' + esc(p.title) + "</h3>"
+            + '<p class="amdd-r-card-desc">' + esc(p.summary) + "</p>"
+            + tagsHtml
+            + (linkHref ? '<a href="' + esc(linkHref) + '" class="amdd-r-more">Related outputs →</a>' : "")
+            + "</div></article>";
+        });
+        cardsHtml += "</div>";
+
+        projRoot.innerHTML = tabsHtml + cardsHtml;
+        projRoot.querySelectorAll(".amdd-r-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeFilter = btn.getAttribute("data-filter") || "all";
+            renderProjects();
+          });
+        });
+      }
+
+      renderProjects();
+    }
+
+    var posRoot = document.getElementById("amdd-positions-root");
+    if (posRoot && Array.isArray(data.open_positions)) {
+      var posHtml = '<div class="amdd-r-pos-grid">';
+      data.open_positions.forEach(function (pos) {
+        var isOpen = String(pos.status || "Open").toLowerCase() === "open";
+        var subject = encodeURIComponent(pos.contact_subject || ("AMDD Position Inquiry: " + (pos.title || "")));
+        var mailHref = "mailto:mkanani@shirazu.ac.ir?subject=" + subject;
+        var reqHtml = "";
+        if (Array.isArray(pos.requirements) && pos.requirements.length) {
+          reqHtml = '<ul class="amdd-r-req-list">' + pos.requirements.map(function (r) {
+            return "<li>" + esc(r) + "</li>";
+          }).join("") + "</ul>";
+        }
+
+        posHtml += '<div class="amdd-r-pos-card' + (isOpen ? "" : " closed") + '">'
+          + '<div>'
+          + '<div class="amdd-r-pos-meta">'
+          + '<span class="amdd-r-badge-status ' + (isOpen ? "open" : "closed") + '">' + esc(pos.status || "Open") + "</span>"
+          + '<span class="amdd-r-badge-level">' + esc(pos.level) + "</span>"
+          + (pos.pillar ? '<span class="amdd-r-badge-pillar">' + esc(pos.pillar) + "</span>" : "")
+          + "</div>"
+          + '<h3 class="amdd-r-card-title">' + esc(pos.title) + "</h3>"
+          + '<p class="amdd-r-card-desc">' + esc(pos.summary) + "</p>"
+          + reqHtml
+          + "</div>"
+          + '<div class="amdd-r-pos-foot">'
+          + (isOpen
+            ? '<a href="' + mailHref + '" class="amdd-r-apply-btn">Inquire &amp; Apply via Email →</a>'
+            : '<span class="amdd-r-closed-note">Position currently filled</span>')
+          + "</div></div>";
+      });
+      posHtml += "</div>";
+      posRoot.innerHTML = posHtml;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initResearch);
+  } else {
+    initResearch();
+  }
+})();
+</script>
+{{- end -}}
