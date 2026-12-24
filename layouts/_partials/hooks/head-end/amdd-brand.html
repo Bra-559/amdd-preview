@@ -350,3 +350,79 @@
     }
   });
 </script>
+
+<meta id="amdd-site-base" name="amdd-site-base" content="{{ site.Home.RelPermalink }}">
+<script>
+(function () {
+  var metaBase = document.getElementById("amdd-site-base");
+  var BASE = metaBase ? (metaBase.getAttribute("content") || "/") : "/";
+  if (!BASE || BASE === "/") return;
+  if (BASE.charAt(BASE.length - 1) !== "/") BASE += "/";
+
+  function fixPath(p) {
+    if (!p || typeof p !== "string") return p;
+    if (p.indexOf(BASE) === 0) return p;
+    if (p.charAt(0) === "/" && p.charAt(1) !== "/") {
+      return BASE + p.slice(1);
+    }
+    return p;
+  }
+
+  function fixAll() {
+    document.querySelectorAll("a[href]").forEach(function (el) {
+      var href = el.getAttribute("href");
+      var fixed = fixPath(href);
+      if (fixed !== href) el.setAttribute("href", fixed);
+    });
+    document.querySelectorAll("img[src]").forEach(function (el) {
+      var src = el.getAttribute("src");
+      var fixed = fixPath(src);
+      if (fixed !== src) {
+        el.onload = function () {
+          el.style.display = "";
+          if (el.nextElementSibling && el.nextElementSibling.textContent.trim().length <= 3) {
+            el.nextElementSibling.style.display = "none";
+          }
+        };
+        el.setAttribute("src", fixed);
+      }
+    });
+    document.querySelectorAll("style").forEach(function (st) {
+      if (st.dataset.amddFixed) return;
+      if (st.textContent && st.textContent.indexOf("/uploads/") !== -1) {
+        st.textContent = st.textContent.replace(
+          /url\(\s*(['"]?)\/(?!\/)([^)'"]*)/g,
+          function (m, q, rest) {
+            return "url(" + q + fixPath("/" + rest);
+          }
+        );
+        st.dataset.amddFixed = "1";
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var meta = document.getElementById("amdd-members-data");
+    if (meta) {
+      try {
+        var data = JSON.parse(meta.getAttribute("content") || "null");
+        if (data && Array.isArray(data.members)) {
+          data.members.forEach(function (m) {
+            if (m.photo) m.photo = fixPath(m.photo);
+            if (m.profile) m.profile = fixPath(m.profile);
+          });
+          meta.setAttribute("content", JSON.stringify(data));
+        }
+      } catch (e) {}
+    }
+
+    fixAll();
+    setTimeout(fixAll, 50);
+
+    if (document.body) {
+      var obs = new MutationObserver(fixAll);
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  });
+})();
+</script>
