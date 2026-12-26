@@ -17,7 +17,7 @@
     parent: centers
     weight: 20
   - name: Members
-    url: /#members
+    url: members/
     weight: 40
   - name: Courses
     url: teaching/

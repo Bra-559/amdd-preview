@@ -189,9 +189,97 @@
     }
   }
 </style>
+<meta id="amdd-site-base" name="amdd-site-base" content="{{ site.Home.RelPermalink }}">
 <script>
+(function () {
+  var metaBase = document.getElementById('amdd-site-base');
+  var BASE = metaBase ? (metaBase.getAttribute('content') || '/') : '/';
+  if (!BASE) BASE = '/';
+  if (BASE.charAt(BASE.length - 1) !== '/') BASE += '/';
+
+  function fixPath(p) {
+    if (!p || typeof p !== 'string') return p;
+    if (BASE === '/') return p;
+    if (p.indexOf(BASE) === 0) return p;
+    if (p.charAt(0) === '/' && p.charAt(1) !== '/') {
+      return BASE + p.slice(1);
+    }
+    return p;
+  }
+
+  function stripBase(pathname) {
+    var clean = String(pathname || '').replace(/\/+$/, '') || '/';
+    if (BASE !== '/') {
+      var baseNoSlash = BASE.replace(/\/+$/, '');
+      if (clean === baseNoSlash) return '/';
+      if (clean.indexOf(baseNoSlash + '/') === 0) {
+        clean = clean.slice(baseNoSlash.length) || '/';
+      }
+    }
+    return clean;
+  }
+
+  function normPath(href) {
+    try {
+      return new URL(href, window.location.origin).pathname.replace(/\/+$/, '') || '/';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function fixAllSubpaths() {
+    if (BASE === '/') return;
+    document.querySelectorAll('a[href]').forEach(function (el) {
+      var href = el.getAttribute('href');
+      var fixed = fixPath(href);
+      if (fixed !== href) el.setAttribute('href', fixed);
+    });
+    document.querySelectorAll('img[src]').forEach(function (el) {
+      var src = el.getAttribute('src');
+      var fixed = fixPath(src);
+      if (fixed !== src) {
+        el.onload = function () {
+          el.style.display = '';
+          if (el.nextElementSibling && el.nextElementSibling.textContent.trim().length <= 3) {
+            el.nextElementSibling.style.display = 'none';
+          }
+        };
+        el.setAttribute('src', fixed);
+      }
+    });
+    document.querySelectorAll('style').forEach(function (st) {
+      if (st.dataset.amddFixed) return;
+      if (st.textContent && st.textContent.indexOf('/uploads/') !== -1) {
+        st.textContent = st.textContent.replace(
+          /url\(\s*(['"]?)\/(?!\/)([^)'"]*)/g,
+          function (m, q, rest) {
+            return 'url(' + q + fixPath('/' + rest);
+          }
+        );
+        st.dataset.amddFixed = '1';
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    /* 1. لوگوی دوخطی هدر AMDD */
+    /* 1. اصلاح مسیرها در داده‌های Members پیش از رندر */
+    if (BASE !== '/') {
+      var meta = document.getElementById('amdd-members-data');
+      if (meta) {
+        try {
+          var data = JSON.parse(meta.getAttribute('content') || 'null');
+          if (data && Array.isArray(data.members)) {
+            data.members.forEach(function (m) {
+              if (m.photo) m.photo = fixPath(m.photo);
+              if (m.profile) m.profile = fixPath(m.profile);
+            });
+            meta.setAttribute('content', JSON.stringify(data));
+          }
+        } catch (e) {}
+      }
+    }
+
+    /* 2. لوگوی دوخطی هدر AMDD */
     var header = document.querySelector('header, nav');
     if (header) {
       var links = header.querySelectorAll('a');
@@ -211,96 +299,53 @@
       }
     }
 
-    /* 2. فهرست مرکزی اعضای گروه (برای افزودن عضو جدید فقط یک آیتم اضافه کنید) */
+    /* 3. فهرست مرکزی اعضای گروه (سازگار با localhost و GitHub Pages) */
     var AMDD_MEMBERS = [
       {
-        url: '/members/kanani/',
+        url: fixPath('/members/kanani/'),
+        relPath: '/members/kanani',
         names: ['Dr. Mansour Kanani', 'Mansour Kanani', 'M. Kanani'],
-        oldPaths: ['/me', '/me/', '/authors/me', '/authors/me/', '/experience', '/experience/']
+        oldPaths: ['/me', '/authors/me', '/experience']
       },
       {
-        url: '/members/moaddeli/',
+        url: fixPath('/members/moaddeli/'),
+        relPath: '/members/moaddeli',
         names: ['Dr. Mohammad Moaddeli', 'Mohammad Moaddeli', 'M. Moaddeli'],
-        oldPaths: ['/moaddeli', '/moaddeli/', '/authors/moaddeli', '/authors/moaddeli/']
+        oldPaths: ['/moaddeli', '/authors/moaddeli']
       }
     ];
 
-    function normPath(href) {
-      try {
-        return new URL(href, window.location.origin).pathname.replace(/\/+$/, '') || '/';
-      } catch (e) {
-        return '';
-      }
-    }
+    var currentRelPath = stripBase(window.location.pathname);
 
-    var currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
-
-    /* اصلاح خودکار تمام لینک‌های قدیمی پروفایل در سراسر سایت */
+    /* اصلاح خودکار لینک‌های قدیمی پروفایل در سراسر سایت */
     document.querySelectorAll('a[href]').forEach(function (a) {
       var raw = a.getAttribute('href') || '';
       if (!raw || raw.indexOf('mailto:') === 0 || raw.indexOf('http') === 0 || raw.indexOf('#') === 0) return;
-      var p = normPath(raw);
+      var p = stripBase(normPath(raw));
       for (var m = 0; m < AMDD_MEMBERS.length; m++) {
-        var member = AMDD_MEMBERS[m];
-        for (var k = 0; k < member.oldPaths.length; k++) {
-          if (p === member.oldPaths[k].replace(/\/+$/, '')) {
-            a.setAttribute('href', member.url);
-            break;
-          }
+        if (AMDD_MEMBERS[m].oldPaths.indexOf(p) !== -1) {
+          a.setAttribute('href', AMDD_MEMBERS[m].url);
+          break;
         }
       }
     });
 
-    /* کلیک‌پذیر کردن کارت سرپرست در بخش Hero */
+    /* کلیک‌پذیر کردن کارت سرپرست در بخش Hero با مسیر دقیق */
     var heroLeader = document.querySelector('.amdd-leader');
     if (heroLeader) {
       heroLeader.classList.add('amdd-member-clickable');
       heroLeader.addEventListener('click', function (e) {
         if (e.target.closest('a, button')) return;
-        window.location.href = '/members/kanani/';
+        window.location.href = fixPath('/members/kanani/');
       });
     }
 
-    /* کلیک‌پذیر کردن کامل هر کارت در بخش Members صفحه اصلی */
-    var membersSec = document.getElementById('members');
-    if (membersSec) {
-      var candidates = membersSec.querySelectorAll('h2, h3, h4, a, p, div');
-      candidates.forEach(function (el) {
-        if (el.children.length > 1) return;
-        var txt = (el.textContent || '').trim();
-        for (var m = 0; m < AMDD_MEMBERS.length; m++) {
-          var member = AMDD_MEMBERS[m];
-          if (member.names.indexOf(txt) !== -1) {
-            var card = el;
-            while (card.parentElement && card.parentElement !== membersSec) {
-              var parent = card.parentElement;
-              var imgs = parent.querySelectorAll('img').length;
-              var hasGrid = /\bgrid\b/.test(parent.className || '');
-              if (hasGrid || imgs > 1 || parent.tagName === 'SECTION') break;
-              card = parent;
-            }
-            if (!card.dataset.amddMemberBound) {
-              card.dataset.amddMemberBound = '1';
-              card.classList.add('amdd-member-clickable');
-              (function (targetUrl) {
-                card.addEventListener('click', function (e) {
-                  if (e.target.closest('a, button')) return;
-                  window.location.href = targetUrl;
-                });
-              })(member.url);
-            }
-          }
-        }
-      });
-    }
-
-    /* لینک‌دار کردن خودکار نام اعضا در متن صفحات (Lab، HPC، Publications، Contact و...) */
+    /* لینک‌دار کردن خودکار نام اعضا در متن صفحات (به‌جز صفحه خود همان عضو) */
     var skipTags = { A: 1, SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, TITLE: 1, H1: 1, SVG: 1 };
     var root = document.querySelector('main') || document.body;
     var activePatterns = [];
     AMDD_MEMBERS.forEach(function (member) {
-      var targetNorm = member.url.replace(/\/+$/, '');
-      if (currentPath === targetNorm) return;
+      if (currentRelPath === member.relPath) return;
       member.names.forEach(function (name) {
         activePatterns.push({ name: name, url: member.url });
       });
@@ -348,79 +393,12 @@
         tNode.parentNode.replaceChild(frag, tNode);
       });
     }
-  });
-</script>
 
-<meta id="amdd-site-base" name="amdd-site-base" content="{{ site.Home.RelPermalink }}">
-<script>
-(function () {
-  var metaBase = document.getElementById("amdd-site-base");
-  var BASE = metaBase ? (metaBase.getAttribute("content") || "/") : "/";
-  if (!BASE || BASE === "/") return;
-  if (BASE.charAt(BASE.length - 1) !== "/") BASE += "/";
+    fixAllSubpaths();
+    setTimeout(fixAllSubpaths, 50);
 
-  function fixPath(p) {
-    if (!p || typeof p !== "string") return p;
-    if (p.indexOf(BASE) === 0) return p;
-    if (p.charAt(0) === "/" && p.charAt(1) !== "/") {
-      return BASE + p.slice(1);
-    }
-    return p;
-  }
-
-  function fixAll() {
-    document.querySelectorAll("a[href]").forEach(function (el) {
-      var href = el.getAttribute("href");
-      var fixed = fixPath(href);
-      if (fixed !== href) el.setAttribute("href", fixed);
-    });
-    document.querySelectorAll("img[src]").forEach(function (el) {
-      var src = el.getAttribute("src");
-      var fixed = fixPath(src);
-      if (fixed !== src) {
-        el.onload = function () {
-          el.style.display = "";
-          if (el.nextElementSibling && el.nextElementSibling.textContent.trim().length <= 3) {
-            el.nextElementSibling.style.display = "none";
-          }
-        };
-        el.setAttribute("src", fixed);
-      }
-    });
-    document.querySelectorAll("style").forEach(function (st) {
-      if (st.dataset.amddFixed) return;
-      if (st.textContent && st.textContent.indexOf("/uploads/") !== -1) {
-        st.textContent = st.textContent.replace(
-          /url\(\s*(['"]?)\/(?!\/)([^)'"]*)/g,
-          function (m, q, rest) {
-            return "url(" + q + fixPath("/" + rest);
-          }
-        );
-        st.dataset.amddFixed = "1";
-      }
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    var meta = document.getElementById("amdd-members-data");
-    if (meta) {
-      try {
-        var data = JSON.parse(meta.getAttribute("content") || "null");
-        if (data && Array.isArray(data.members)) {
-          data.members.forEach(function (m) {
-            if (m.photo) m.photo = fixPath(m.photo);
-            if (m.profile) m.profile = fixPath(m.profile);
-          });
-          meta.setAttribute("content", JSON.stringify(data));
-        }
-      } catch (e) {}
-    }
-
-    fixAll();
-    setTimeout(fixAll, 50);
-
-    if (document.body) {
-      var obs = new MutationObserver(fixAll);
+    if (BASE !== '/' && document.body) {
+      var obs = new MutationObserver(fixAllSubpaths);
       obs.observe(document.body, { childList: true, subtree: true });
     }
   });
