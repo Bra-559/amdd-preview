@@ -690,13 +690,13 @@
             ? '<div class="amdd-pub-thumb"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>'
             : '';
           return (
-            '<article class="amdd-pub-card">' +
+            '<article class="amdd-pub-card' + (p.featured ? ' is-featured' : '') + '">' +
               thumb +
               '<div class="amdd-pub-card-in">' +
                 '<div>' +
                   '<div class="amdd-pub-badges">' +
                     '<span class="amdd-yr-badge">' + esc(p.year) + '</span>' +
-                    (p.featured ? '<span class="amdd-feat-badge">Selected</span>' : '') +
+                    
                   '</div>' +
                   '<h3 class="amdd-pub-c-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h3>' +
                   '<p class="amdd-pub-c-authors">' + formatAuthors(p.authors) + '</p>' +
@@ -803,13 +803,13 @@
                   ? '<div class="amdd-pub-row-img"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>'
                   : '';
                 return (
-                  '<article class="amdd-pub-row">' +
+                  '<article class="amdd-pub-row' + (p.featured ? ' is-featured' : '') + '">' +
                     '<div class="amdd-pub-row-left">' +
                       imgBox +
                       '<div style="min-width:0">' +
                         '<div class="amdd-pub-badges">' +
                           '<span class="amdd-yr-badge">' + esc(p.year) + '</span>' +
-                          (p.featured ? '<span class="amdd-feat-badge">Featured</span>' : '') +
+                          
                         '</div>' +
                         '<h3 class="amdd-pub-c-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h3>' +
                         '<p class="amdd-pub-c-authors">' + formatAuthors(p.authors) + '</p>' +
@@ -1195,3 +1195,28 @@
   }
 })();
 </script>
+<style>
+  /* حالت رنگی ملایم برای کارت مقالات برگزیده (بدون لیبل متنی) */
+  .amdd-pub-card.is-featured {
+    background: linear-gradient(180deg, #EFFAF8 0%, #FFFFFF 58%) !important;
+    border-color: #B7E4DD !important;
+    border-top: 4px solid #0F766E !important;
+  }
+  .amdd-pub-card.is-featured:hover {
+    border-color: #0F766E !important;
+    box-shadow: 0 10px 26px rgba(15, 118, 110, 0.12) !important;
+  }
+  .amdd-pub-card.is-featured .amdd-yr-badge,
+  .amdd-pub-row.is-featured .amdd-yr-badge {
+    background: #0F766E !important;
+  }
+  .amdd-pub-row.is-featured {
+    background: linear-gradient(90deg, #EFFAF8 0%, #FFFFFF 65%) !important;
+    border-color: #B7E4DD !important;
+    border-left: 4px solid #0F766E !important;
+  }
+  .amdd-pub-row.is-featured:hover {
+    border-color: #0F766E !important;
+    box-shadow: 0 6px 20px rgba(15, 118, 110, 0.11) !important;
+  }
+</style>
