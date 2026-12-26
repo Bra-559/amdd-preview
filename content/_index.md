@@ -159,42 +159,9 @@ sections:
         <div class="amdd-wrap">
         <div class="amdd-sec-head">
         <div class="amdd-eyebrow">Research Pillars</div>
-        <h2 class="amdd-h2">Four connected research lines in energy &amp; functional materials</h2>
+        <h2 class="amdd-h2">Connected research lines in energy &amp; functional materials</h2>
         </div>
-        <div class="amdd-grid two">
-        <div class="amdd-card">
-        <div class="amdd-img wide"><img src="uploads/research-computational.jpg?v=2" alt="Computational materials science" onerror="this.style.display='none'"></div>
-        <div class="amdd-body">
-        <div class="amdd-title"><a href="research/#computational">Computational Materials Science</a></div>
-        <p class="amdd-desc">Electronic structure, defects, interfaces and atomistic dynamics of semiconductors and functional alloys.</p>
-        <a href="research/#computational" class="amdd-link">Explore →</a>
-        </div>
-        </div>
-        <div class="amdd-card">
-        <div class="amdd-img wide"><img src="uploads/research-fabrication.jpg?v=2" alt="Fabrication and characterization" onerror="this.style.display='none'"></div>
-        <div class="amdd-body">
-        <div class="amdd-title"><a href="research/#fabrication">Fabrication &amp; Characterization</a></div>
-        <p class="amdd-desc">Synthesis and experimental analysis of thin films, gas sensors and energy-storage electrode materials.</p>
-        <a href="research/#fabrication" class="amdd-link">Explore →</a>
-        </div>
-        </div>
-        <div class="amdd-card">
-        <div class="amdd-img wide"><img src="uploads/research-data.jpg?v=2" alt="Data-driven methods" onerror="this.style.display='none'"></div>
-        <div class="amdd-body">
-        <div class="amdd-title"><a href="research/#data-driven">Data-Driven &amp; AI Methods</a></div>
-        <p class="amdd-desc">Machine-learned interatomic potentials and high-throughput screening workflows complementing physics-based models.</p>
-        <a href="research/#data-driven" class="amdd-link">Explore →</a>
-        </div>
-        </div>
-        <div class="amdd-card">
-        <div class="amdd-img wide"><img src="uploads/research-pv.jpg?v=2" alt="Photovoltaics and optoelectronics" onerror="this.style.display='none'"></div>
-        <div class="amdd-body">
-        <div class="amdd-title"><a href="research/#photovoltaics">Photovoltaics &amp; Optoelectronics</a></div>
-        <p class="amdd-desc">Perovskite and tandem solar cells, from band-gap engineering and thermal management to full device simulation.</p>
-        <a href="research/#photovoltaics" class="amdd-link">Explore →</a>
-        </div>
-        </div>
-        </div>
+        <div id="amdd-home-pillars-root" class="amdd-grid two"></div>
         </div>
     design:
       columns: '1'

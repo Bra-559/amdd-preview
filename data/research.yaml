@@ -1,3 +1,64 @@
+pillars:
+  - id: "computational"
+    number: "01 · COMPUTATIONAL"
+    label: "Computational"
+    title: "Computational Materials Science"
+    short_desc: "Electronic structure, defects, interfaces and atomistic dynamics of semiconductors and functional alloys."
+    full_desc: "First-principles electronic structure (DFT, DFT+U, spin-orbit DFT-1/2), point defects, grain boundaries, stacking faults in alloys (such as lamellar TiAl), and molecular dynamics of functional liquids and energy materials."
+    image: "/uploads/research-computational.jpg?v=2"
+    chips:
+      - "Quantum ESPRESSO"
+      - "DFT-1/2 & DFT+U"
+      - "LAMMPS & GROMACS"
+      - "Interfaces & Defects"
+    link: "/hpc/"
+    link_label: "Explore MHPC Cluster"
+
+  - id: "fabrication"
+    number: "02 · EXPERIMENTAL"
+    label: "Fabrication & Lab"
+    title: "Fabrication & Characterization"
+    short_desc: "Synthesis and experimental analysis of thin films, gas sensors and energy-storage electrode materials."
+    full_desc: "Thin-film deposition and device synthesis in our Solar Cells Laboratory, combined with optical and electrical characterization for photovoltaics, nanostructured gas sensors (ZnO, WS₂), and battery cathodes."
+    image: "/uploads/research-fabrication.jpg?v=2"
+    chips:
+      - "PVD & Sputtering"
+      - "Photoluminescence (PL)"
+      - "Sun Simulator"
+      - "Hall-Effect"
+    link: "/lab/"
+    link_label: "Explore Solar Cells Lab"
+
+  - id: "data-driven"
+    number: "03 · SCIENTIFIC AI"
+    label: "Data-Driven & AI"
+    title: "Data-Driven & AI-Driven Methods"
+    short_desc: "Machine-learned interatomic potentials and high-throughput screening workflows complementing physics-based models."
+    full_desc: "Machine-learned interatomic potentials (MLIP), curated optoelectronic databases, and automated high-throughput screening workflows that complement physics-based simulations and accelerate discovery."
+    image: "/uploads/research-data.jpg?v=2"
+    chips:
+      - "Machine-Learning Potentials"
+      - "Materials Databases"
+      - "High-Throughput Screening"
+      - "ML / DL Workflows"
+    link: "#projects"
+    link_label: "View AI Projects"
+
+  - id: "photovoltaics"
+    number: "04 · PHOTOVOLTAICS"
+    label: "Photovoltaics"
+    title: "Photovoltaics & Optoelectronics"
+    short_desc: "Perovskite and tandem solar cells, from band-gap engineering and thermal management to full device simulation."
+    full_desc: "End-to-end research on hybrid halide perovskites and perovskite–silicon / CZTSSe tandem solar cells, spanning band-gap engineering, optical transfer-matrix analysis, thermal management, and SCAPS-1D simulation."
+    image: "/uploads/research-pv.jpg?v=2"
+    chips:
+      - "Perovskite Solar Cells"
+      - "Tandem Architectures"
+      - "SCAPS-1D & TMM"
+      - "Heat Generation"
+    link: "/publications/"
+    link_label: "Related Publications"
+
 # ==============================================================================
 # AMDD Research Projects & Open Positions
 # ------------------------------------------------------------------------------

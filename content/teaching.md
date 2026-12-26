@@ -33,6 +33,8 @@ sections:
         .amdd-t-desc{font-size:.89rem;color:#526075;line-height:1.62;margin:0 !important}
         .amdd-t-foot{padding-top:.8rem;border-top:1px solid #F1F5F9;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
         .amdd-t-tag{font-size:.75rem;font-weight:600;color:#64748B;background:#F8FAFC;border:1px solid #E2E8F0;padding:.22rem .6rem;border-radius:4px}
+        .amdd-t-dl{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:600;color:#14213D !important;background:#EEF2F6;border:1px solid #CBD5E1;padding:.3rem .72rem;border-radius:5px;text-decoration:none !important;transition:all .18s ease}
+        .amdd-t-dl:hover{background:#14213D;color:#FFFFFF !important;border-color:#14213D}
         .amdd-t-note{margin-top:2rem;background:#14213D;border-radius:10px;padding:1.7rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.2rem;color:#FFFFFF}
         .amdd-t-note h3{font-size:1.2rem !important;font-weight:700 !important;color:#FFFFFF !important;margin:0 0 .3rem !important}
         .amdd-t-note p{font-size:.9rem;color:#CBD5E1 !important;line-height:1.6;max-width:650px;margin:0 !important}
@@ -41,129 +43,7 @@ sections:
         @media(max-width:920px){.amdd-t-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:680px){.amdd-t-grid,.amdd-t-grid.three{grid-template-columns:1fr}}
         </style>
-        <div class="amdd-t-hero">
-        <div class="amdd-t-wrap">
-        <div class="amdd-t-pill">Teaching &middot; Department of Materials Science &amp; Engineering</div>
-        <h1 class="amdd-t-h1">University Courses &amp; Lecture Notes</h1>
-        <p class="amdd-t-lead">Graduate and undergraduate courses taught by Dr. Mansour Kanani at Shiraz University, covering quantum mechanics of solids, atomistic simulation, semiconductor physics, and engineering mathematics.</p>
-        </div>
-        </div>
-        <div class="amdd-t-sec">
-        <div class="amdd-t-wrap">
-        <div class="amdd-t-head">
-        <div>
-        <div class="amdd-t-kicker">Doctoral &amp; Master's Level</div>
-        <h2 class="amdd-t-h2">PhD &amp; MSc Courses</h2>
-        </div>
-        </div>
-        <div class="amdd-t-grid">
-        <div class="amdd-t-card">
-        <div>
-        <span class="amdd-t-badge">PhD &amp; MSc</span>
-        <h3 class="amdd-t-title">Atomistic Simulation and Computational Materials Science</h3>
-        <p class="amdd-t-desc">Foundations and hands-on workflows of density functional theory (DFT), classical molecular dynamics, interatomic potentials, and multiscale modeling of defects, interfaces, and functional materials.</p>
-        </div>
-        <div class="amdd-t-foot">
-        <span class="amdd-t-tag">Syllabus &amp; Lecture Notes &middot; Available per semester</span>
-        </div>
-        </div>
-        <div class="amdd-t-card">
-        <div>
-        <span class="amdd-t-badge">PhD &amp; MSc</span>
-        <h3 class="amdd-t-title">Advanced Engineering Mathematics</h3>
-        <p class="amdd-t-desc">Mathematical methods for materials physics and engineering, including partial differential equations, boundary-value problems, tensor analysis, and numerical solution techniques.</p>
-        </div>
-        <div class="amdd-t-foot">
-        <span class="amdd-t-tag">Syllabus &amp; Lecture Notes &middot; Available per semester</span>
-        </div>
-        </div>
-        </div>
-        </div>
-        </div>
-        <div class="amdd-t-sec alt">
-        <div class="amdd-t-wrap">
-        <div class="amdd-t-head">
-        <div>
-        <div class="amdd-t-kicker">Master's Level</div>
-        <h2 class="amdd-t-h2">MSc Courses</h2>
-        </div>
-        </div>
-        <div class="amdd-t-grid three">
-        <div class="amdd-t-card">
-        <div>
-        <span class="amdd-t-badge">MSc</span>
-        <h3 class="amdd-t-title">Quantum Mechanics in Materials Science</h3>
-        <p class="amdd-t-desc">Wave mechanics, operator formalism, electronic structure of atoms and periodic crystals, and quantum principles underlying modern functional materials.</p>
-        </div>
-        <div class="amdd-t-foot">
-        <span class="amdd-t-tag">Syllabus &amp; Slides &middot; Available per semester</span>
-        </div>
-        </div>
-        <div class="amdd-t-card">
-        <div>
-        <span class="amdd-t-badge">MSc</span>
-        <h3 class="amdd-t-title">Semiconductor Physics and Applications</h3>
-        <p class="amdd-t-desc">Energy band theory, carrier transport, p&ndash;n junctions, optical absorption, recombination mechanisms, and device physics of solar cells and optoelectronic sensors.</p>
-        </div>
-        <div class="amdd-t-foot">
-        <span class="amdd-t-tag">Syllabus &amp; Slides &middot; Available per semester</span>
-        </div>
-        </div>
-        <div class="amdd-t-card">
-        <div>
-        <span class="amdd-t-badge">MSc</span>
-        <h3 class="amdd-t-title">Advanced Solid State Physics</h3>
-        <p class="amdd-t-desc">Crystal symmetry, lattice dynamics and phonons, reciprocal space, electronic band structures, dielectric and optical properties of solids.</p>
-        </div>
-        <div class="amdd-t-foot">
-        <span class="amdd-t-tag">Syllabus &amp; Slides &middot; Available per semester</span>
-        </div>
-        </div>
-        </div>
-        </div>
-        </div>
-        <div class="amdd-t-sec">
-        <div class="amdd-t-wrap">
-        <div class="amdd-t-head">
-        <div>
-        <div class="amdd-t-kicker">Undergraduate Level</div>
-        <h2 class="amdd-t-h2">BSc Courses</h2>
-        </div>
-        </div>
-        <div class="amdd-t-grid">
-        <div class="amdd-t-card">
-        <div>
-        <span class="amdd-t-badge">BSc</span>
-        <h3 class="amdd-t-title">Physical Properties of Materials</h3>
-        <p class="amdd-t-desc">Structure&ndash;property relationships governing electrical, optical, thermal, and magnetic behavior of metals, semiconductors, ceramics, and polymers.</p>
-        </div>
-        <div class="amdd-t-foot">
-        <span class="amdd-t-tag">Syllabus &amp; Assignments &middot; Available per semester</span>
-        </div>
-        </div>
-        <div class="amdd-t-card">
-        <div>
-        <span class="amdd-t-badge">BSc</span>
-        <h3 class="amdd-t-title">Engineering Mathematics</h3>
-        <p class="amdd-t-desc">Ordinary differential equations, Laplace and Fourier transforms, vector calculus, and applied mathematical tools for engineering analysis.</p>
-        </div>
-        <div class="amdd-t-foot">
-        <span class="amdd-t-tag">Syllabus &amp; Assignments &middot; Available per semester</span>
-        </div>
-        </div>
-        </div>
-        <div class="amdd-t-note">
-        <div>
-        <h3>Course Materials &amp; Laboratory Workshops</h3>
-        <p>Detailed syllabi, slides, and assignments are distributed to enrolled students at the start of each term. Practical training workshops are also listed under our Solar Cells Laboratory page.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:.7rem">
-        <a href="../lab/" class="amdd-t-btn">Lab Workshops &rarr;</a>
-        <a href="../members/kanani/" class="amdd-t-btn" style="background:rgba(255,255,255,0.12);color:#FFFFFF !important;border:1px solid rgba(255,255,255,0.24)">Instructor Profile</a>
-        </div>
-        </div>
-        </div>
-        </div>
+        <div id="amdd-courses-root"></div>
     design:
       columns: '1'
       spacing:

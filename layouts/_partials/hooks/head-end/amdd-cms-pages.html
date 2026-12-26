@@ -1,0 +1,437 @@
+<meta id="amdd-lab-data" name="amdd-lab-data" content="{{ with hugo.Data.lab }}{{ . | jsonify }}{{ else }}null{{ end }}">
+<meta id="amdd-hpc-data" name="amdd-hpc-data" content="{{ with hugo.Data.hpc }}{{ . | jsonify }}{{ else }}null{{ end }}">
+<meta id="amdd-courses-data" name="amdd-courses-data" content="{{ with hugo.Data.courses }}{{ . | jsonify }}{{ else }}null{{ end }}">
+<meta id="amdd-settings-data" name="amdd-settings-data" content="{{ with hugo.Data.settings }}{{ . | jsonify }}{{ else }}null{{ end }}">
+<meta id="amdd-cms-base" name="amdd-cms-base" content="{{ site.Home.RelPermalink }}">
+
+<script>
+(function () {
+  var baseEl = document.getElementById("amdd-cms-base");
+  var BASE = baseEl ? (baseEl.getAttribute("content") || "/") : "/";
+  if (!BASE) BASE = "/";
+  if (BASE.charAt(BASE.length - 1) !== "/") BASE += "/";
+
+  function resolvePath(p) {
+    var s = String(p || "").trim();
+    if (!s) return "";
+    if (/^(https?:|mailto:|tel:|#)/i.test(s)) return s;
+    if (BASE !== "/" && s.indexOf(BASE) === 0) return s;
+    if (s.charAt(0) === "/") return BASE + s.slice(1);
+    return BASE + s;
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function parseMeta(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    try {
+      return JSON.parse(el.getAttribute("content") || "null");
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function doiHref(d) {
+    var s = String(d || "").trim();
+    if (!s) return "";
+    if (/^https?:\/\//i.test(s)) return s;
+    return "https://doi.org/" + s.replace(/^doi:\s*/i, "");
+  }
+
+  function renderContactsList(contacts) {
+    return (contacts || []).map(function (c) {
+      var prof = resolvePath(c.profile);
+      var nameHtml = prof
+        ? '<a href="' + esc(prof) + '">' + esc(c.name) + ' &rarr;</a>'
+        : esc(c.name);
+      return '<div class="amdd-person-row">'
+        + '<div class="amdd-person-role">' + esc(c.role) + '</div>'
+        + '<div class="amdd-person-name">' + nameHtml + '</div>'
+        + (c.email ? '<a href="mailto:' + esc(c.email) + '" class="amdd-person-mail">' + esc(c.email) + '</a>' : '')
+        + '</div>';
+    }).join("");
+  }
+
+  function renderPubItems(pubs) {
+    return (pubs || []).map(function (p) {
+      var doi = doiHref(p.doi);
+      var meta = esc(p.authors || "");
+      if (p.venue) meta += (meta ? " &middot; " : "") + "<em>" + esc(p.venue) + "</em>";
+      if (p.year) meta += " (" + esc(p.year) + ")";
+      return '<div class="amdd-pub-item">'
+        + '<div>'
+        + '<div class="amdd-pub-title">' + esc(p.title) + '</div>'
+        + '<div class="amdd-pub-meta">' + meta + '</div>'
+        + '</div>'
+        + (doi ? '<a href="' + esc(doi) + '" target="_blank" rel="noopener" class="amdd-pub-doi">DOI &rarr;</a>' : '')
+        + '</div>';
+    }).join("");
+  }
+
+  function renderLab() {
+    var root = document.getElementById("amdd-lab-root");
+    if (!root) return;
+    var d = parseMeta("amdd-lab-data");
+    if (!d) return;
+    var hero = d.hero || {};
+    var banner = resolvePath(hero.banner || "/uploads/lab-banner.jpg");
+    var badges = (hero.badges || []).map(function (b) {
+      return '<span class="amdd-sub-badge">' + esc(b) + '</span>';
+    }).join("");
+
+    var eqHtml = (d.equipment || []).map(function (e) {
+      return '<div class="amdd-card-box">'
+        + '<div class="amdd-card-tag">' + esc(e.tag) + '</div>'
+        + '<h3 class="amdd-card-title">' + esc(e.title) + '</h3>'
+        + '<p class="amdd-card-desc">' + esc(e.desc) + '</p>'
+        + '</div>';
+    }).join("");
+
+    var themesHtml = (d.themes || []).map(function (t) {
+      return '<div class="amdd-card-box">'
+        + '<div class="amdd-card-tag">' + esc(t.tag) + '</div>'
+        + '<h3 class="amdd-card-title">' + esc(t.title) + '</h3>'
+        + '<p class="amdd-card-desc">' + esc(t.desc) + '</p>'
+        + '</div>';
+    }).join("");
+
+    var wsHtml = (d.workshops || []).map(function (w) {
+      return '<div class="amdd-ws-card">'
+        + '<div>'
+        + '<div class="amdd-ws-pill">' + esc(w.pill) + '</div>'
+        + '<h3 class="amdd-card-title" style="margin-top:.75rem">' + esc(w.title) + '</h3>'
+        + '<p class="amdd-card-desc" style="margin-top:.4rem">' + esc(w.desc) + '</p>'
+        + '</div>'
+        + '<div class="amdd-card-tag">' + esc(w.schedule) + '</div>'
+        + '</div>';
+    }).join("");
+
+    root.innerHTML =
+      '<div class="amdd-sub-hero" style="--amdd-hero-bg:url(\'' + esc(banner) + '\')">'
+        + '<div class="amdd-sub-wrap">'
+          + '<div class="amdd-sub-eyebrow">' + esc(hero.eyebrow) + '</div>'
+          + '<h1 class="amdd-sub-h1">' + esc(hero.title) + '</h1>'
+          + '<p class="amdd-sub-lead">' + esc(hero.lead) + '</p>'
+          + '<div class="amdd-sub-meta">' + badges + '</div>'
+        + '</div>'
+      + '</div>'
+      + '<div class="amdd-sec"><div class="amdd-sub-wrap">'
+        + '<div class="amdd-kicker">Instrumentation</div>'
+        + '<h2 class="amdd-h2">Core Equipment &amp; Experimental Capabilities</h2>'
+        + '<p class="amdd-subtext">Integrated deposition and diagnostic tools enabling end-to-end synthesis, device assembly, and performance evaluation of energy and functional materials.</p>'
+        + '<div class="amdd-eq-grid">' + eqHtml + '</div>'
+      + '</div></div>'
+      + '<div class="amdd-sec alt"><div class="amdd-sub-wrap">'
+        + '<div class="amdd-kicker">Lab-Driven Research</div>'
+        + '<h2 class="amdd-h2">Research Themes &amp; Selected Lab Publications</h2>'
+        + '<p class="amdd-subtext">Key experimental and hybrid experimental&ndash;computational research directions carried out in collaboration with our laboratory.</p>'
+        + '<div class="amdd-eq-grid" style="margin-bottom:2.2rem">' + themesHtml + '</div>'
+        + '<div class="amdd-pub-list">' + renderPubItems(d.publications) + '</div>'
+        + '<a href="' + esc(resolvePath("/publications/")) + '" class="amdd-btn-outline">View All Group Publications &rarr;</a>'
+      + '</div></div>'
+      + '<div class="amdd-sec"><div class="amdd-sub-wrap">'
+        + '<div class="amdd-kicker">Training &amp; Outreach</div>'
+        + '<h2 class="amdd-h2">Laboratory Workshops</h2>'
+        + '<p class="amdd-subtext">Practical training sessions and technical workshops organized by the Solar Cells Laboratory for graduate students and researchers.</p>'
+        + '<div class="amdd-ws-grid">' + wsHtml + '</div>'
+      + '</div></div>'
+      + '<div class="amdd-sec alt"><div class="amdd-sub-wrap">'
+        + '<div class="amdd-kicker">Access &amp; Collaboration</div>'
+        + '<h2 class="amdd-h2">Using the Laboratory</h2>'
+        + '<div class="amdd-contact-grid" style="margin-top:1.4rem">'
+          + '<div class="amdd-contact-panel">'
+            + renderContactsList(d.contacts)
+            + '<div class="amdd-person-row">'
+              + '<div class="amdd-person-role">Access Policy</div>'
+              + '<p class="amdd-card-desc" style="margin-top:.3rem">' + esc(d.access_policy) + '</p>'
+            + '</div>'
+          + '</div>'
+          + '<div class="amdd-contact-panel navy">'
+            + '<div>'
+              + '<div class="amdd-sub-eyebrow" style="margin-bottom:.75rem">Collaboration Inquiry</div>'
+              + '<h3 style="font-size:1.25rem;font-weight:700;color:#FFFFFF;margin:0 0 .55rem;line-height:1.3">' + esc(d.cta_title) + '</h3>'
+              + '<p style="font-size:.9rem;color:#CBD5E1;line-height:1.62;margin:0">' + esc(d.cta_desc) + '</p>'
+            + '</div>'
+            + '<div style="display:flex;flex-wrap:wrap;gap:.75rem">'
+              + '<a href="' + esc(d.cta_email || "mailto:mkanani@shirazu.ac.ir") + '" class="amdd-btn-solid">Email Lab Team &rarr;</a>'
+              + '<a href="' + esc(resolvePath("/hpc/")) + '" class="amdd-btn-solid" style="background:rgba(255,255,255,0.12);color:#FFFFFF !important;border:1px solid rgba(255,255,255,0.22)">Visit MHPC Center &rarr;</a>'
+            + '</div>'
+          + '</div>'
+        + '</div>'
+      + '</div></div>';
+  }
+
+  function renderHpc() {
+    var root = document.getElementById("amdd-hpc-root");
+    if (!root) return;
+    var d = parseMeta("amdd-hpc-data");
+    if (!d) return;
+    var hero = d.hero || {};
+    var banner = resolvePath(hero.banner || "/uploads/hpc-banner.jpg");
+    var kpis = (hero.kpis || []).map(function (k) {
+      return '<div class="amdd-kpi"><div class="amdd-kpi-val">' + esc(k.value) + '</div><div class="amdd-kpi-lbl">' + esc(k.label) + '</div></div>';
+    }).join("");
+
+    var steps = (d.steps || []).map(function (s, idx) {
+      var num = s.num || String(idx + 1).padStart(2, "0");
+      return '<div class="amdd-step">'
+        + '<div class="amdd-step-num">' + esc(num) + '</div>'
+        + '<h3 class="amdd-card-title">' + esc(s.title) + '</h3>'
+        + '<p class="amdd-card-desc">' + esc(s.desc) + '</p>'
+        + '</div>';
+    }).join("");
+
+    var nodes = (d.nodes || []).map(function (n) {
+      return '<tr><td><strong>' + esc(n.name) + '</strong></td><td>' + esc(n.cpu) + '</td><td>' + esc(n.ram) + '</td></tr>';
+    }).join("");
+
+    var feats = (d.features || []).map(function (f) {
+      return '<li>' + esc(f) + '</li>';
+    }).join("");
+
+    var posterUrl = resolvePath(d.poster || "/uploads/hpc-poster.jpg");
+    var posterHtml = posterUrl
+      ? '<div class="amdd-poster-box"><img src="' + esc(posterUrl) + '" alt="MHPC Poster" onerror="this.closest(\'.amdd-poster-box\').style.display=\'none\'"></div>'
+      : '';
+
+    var swHtml = (d.software || []).map(function (g) {
+      var chips = (g.items || []).map(function (it) {
+        return '<span class="amdd-chip">' + esc(it) + '</span>';
+      }).join("");
+      return '<div class="amdd-sw-card">'
+        + '<div class="amdd-card-tag">' + esc(g.tag) + '</div>'
+        + '<h3 class="amdd-card-title">' + esc(g.title) + '</h3>'
+        + '<div class="amdd-chips">' + chips + '</div>'
+        + '</div>';
+    }).join("");
+
+    var themesHtml = (d.themes || []).map(function (t) {
+      return '<div class="amdd-sw-card">'
+        + '<div class="amdd-card-tag">' + esc(t.tag) + '</div>'
+        + '<h3 class="amdd-card-title">' + esc(t.title) + '</h3>'
+        + '<p class="amdd-card-desc">' + esc(t.desc) + '</p>'
+        + '</div>';
+    }).join("");
+
+    root.innerHTML =
+      '<div class="amdd-sub-hero" style="--amdd-hero-bg:url(\'' + esc(banner) + '\')">'
+        + '<div class="amdd-sub-wrap">'
+          + '<div class="amdd-sub-eyebrow">' + esc(hero.eyebrow) + '</div>'
+          + '<h1 class="amdd-sub-h1">' + esc(hero.title) + '</h1>'
+          + '<p class="amdd-sub-lead">' + esc(hero.lead) + '</p>'
+          + '<div class="amdd-kpi-row">' + kpis + '</div>'
+        + '</div>'
+      + '</div>'
+      + '<div class="amdd-sec"><div class="amdd-sub-wrap">'
+        + '<div class="amdd-kicker">Cluster Workflow</div>'
+        + '<h2 class="amdd-h2">How the MHPC Cluster Works</h2>'
+        + '<p class="amdd-subtext">Users access the master server over secure SSH, manage simulation inputs in a shared NFS directory, and dispatch parallel workloads automatically via Slurm.</p>'
+        + '<div class="amdd-steps">' + steps + '</div>'
+        + '<div class="amdd-two-col">'
+          + '<div>'
+            + '<div class="amdd-kicker" style="margin-bottom:.65rem">Hardware Specification</div>'
+            + '<div class="amdd-table-wrap"><table class="amdd-table"><thead><tr><th>Node</th><th>Processor (CPU)</th><th>Memory (RAM)</th></tr></thead><tbody>' + nodes + '</tbody></table></div>'
+          + '</div>'
+          + '<div class="amdd-feat-box">'
+            + '<div class="amdd-kicker">Center Highlights</div>'
+            + '<h3 class="amdd-card-title" style="margin-bottom:.2rem">Key Operational Features</h3>'
+            + '<ul class="amdd-feat-list">' + feats + '</ul>'
+          + '</div>'
+        + '</div>'
+        + posterHtml
+      + '</div></div>'
+      + '<div class="amdd-sec alt"><div class="amdd-sub-wrap">'
+        + '<div class="amdd-kicker">Computational Ecosystem</div>'
+        + '<h2 class="amdd-h2">Installed Software &amp; Scientific Codes</h2>'
+        + '<p class="amdd-subtext">Pre-configured and optimized scientific packages covering electronic-structure theory, classical/ML molecular dynamics, and continuum device modelling.</p>'
+        + '<div class="amdd-sw-grid">' + swHtml + '</div>'
+      + '</div></div>'
+      + '<div class="amdd-sec"><div class="amdd-sub-wrap">'
+        + '<div class="amdd-kicker">Cluster-Enabled Science</div>'
+        + '<h2 class="amdd-h2">Computational Research &amp; Selected Publications</h2>'
+        + '<p class="amdd-subtext">Representative computational studies and peer-reviewed publications powered by MHPC resources.</p>'
+        + '<div class="amdd-sw-grid" style="margin-bottom:2.2rem">' + themesHtml + '</div>'
+        + '<div class="amdd-pub-list">' + renderPubItems(d.publications) + '</div>'
+        + '<a href="' + esc(resolvePath("/publications/")) + '" class="amdd-btn-outline">View All Group Publications &rarr;</a>'
+      + '</div></div>'
+      + '<div class="amdd-sec alt"><div class="amdd-sub-wrap">'
+        + '<div class="amdd-kicker">Cluster Access &amp; Support</div>'
+        + '<h2 class="amdd-h2">Access Policy &amp; Contact</h2>'
+        + '<div class="amdd-contact-grid" style="margin-top:1.4rem">'
+          + '<div class="amdd-contact-panel">'
+            + renderContactsList(d.contacts)
+            + '<div class="amdd-person-row">'
+              + '<div class="amdd-person-role">Access Policy</div>'
+              + '<p class="amdd-card-desc" style="margin-top:.3rem">' + esc(d.access_policy) + '</p>'
+            + '</div>'
+          + '</div>'
+          + '<div class="amdd-contact-panel navy">'
+            + '<div>'
+              + '<div class="amdd-sub-eyebrow" style="margin-bottom:.75rem">Account Request</div>'
+              + '<h3 style="font-size:1.25rem;font-weight:700;color:#FFFFFF;margin:0 0 .55rem;line-height:1.3">' + esc(d.cta_title) + '</h3>'
+              + '<p style="font-size:.9rem;color:#CBD5E1;line-height:1.62;margin:0">' + esc(d.cta_desc) + '</p>'
+            + '</div>'
+            + '<div style="display:flex;flex-wrap:wrap;gap:.75rem">'
+              + '<a href="' + esc(d.cta_email || "mailto:m.moaddeli@shirazu.ac.ir") + '" class="amdd-btn-solid">Request Account &rarr;</a>'
+              + '<a href="' + esc(resolvePath("/lab/")) + '" class="amdd-btn-solid" style="background:rgba(255,255,255,0.12);color:#FFFFFF !important;border:1px solid rgba(255,255,255,0.22)">Visit Solar Cells Lab &rarr;</a>'
+            + '</div>'
+          + '</div>'
+        + '</div>'
+      + '</div></div>';
+  }
+
+  function renderCourses() {
+    var root = document.getElementById("amdd-courses-root");
+    if (!root) return;
+    var d = parseMeta("amdd-courses-data");
+    if (!d) return;
+    var hero = d.hero || {};
+    var groups = d.groups || [];
+
+    var sectionsHtml = groups.map(function (g, idx) {
+      var altCls = (idx % 2 === 1) ? " alt" : "";
+      var colCls = (Number(g.columns) === 3 || (g.courses && g.courses.length === 3)) ? " three" : "";
+      var cards = (g.courses || []).map(function (c) {
+        var links = [];
+        if (c.syllabus_url) {
+          links.push('<a href="' + esc(resolvePath(c.syllabus_url)) + '" target="_blank" rel="noopener" class="amdd-t-dl">Syllabus PDF &rarr;</a>');
+        }
+        if (c.slides_url) {
+          links.push('<a href="' + esc(resolvePath(c.slides_url)) + '" target="_blank" rel="noopener" class="amdd-t-dl">Lecture Notes &rarr;</a>');
+        }
+        var footHtml = links.length
+          ? '<div style="display:flex;flex-wrap:wrap;gap:.45rem">' + links.join("") + '</div>'
+          : '<span class="amdd-t-tag">' + esc(c.materials_note || "Syllabus & Lecture Notes · Available per semester") + '</span>';
+
+        return '<div class="amdd-t-card">'
+          + '<div>'
+            + '<span class="amdd-t-badge">' + esc(c.badge) + '</span>'
+            + '<h3 class="amdd-t-title">' + esc(c.title) + '</h3>'
+            + '<p class="amdd-t-desc">' + esc(c.desc) + '</p>'
+          + '</div>'
+          + '<div class="amdd-t-foot">' + footHtml + '</div>'
+        + '</div>';
+      }).join("");
+
+      var noteBox = (idx === groups.length - 1)
+        ? '<div class="amdd-t-note">'
+            + '<div><h3>' + esc(d.note_title || "Course Materials & Laboratory Workshops") + '</h3><p>' + esc(d.note_desc || "") + '</p></div>'
+            + '<div style="display:flex;flex-wrap:wrap;gap:.7rem">'
+              + '<a href="' + esc(resolvePath("/lab/")) + '" class="amdd-t-btn">Lab Workshops &rarr;</a>'
+              + '<a href="' + esc(resolvePath("/members/kanani/")) + '" class="amdd-t-btn" style="background:rgba(255,255,255,0.12);color:#FFFFFF !important;border:1px solid rgba(255,255,255,0.24)">Instructor Profile</a>'
+            + '</div>'
+          + '</div>'
+        : '';
+
+      return '<div class="amdd-t-sec' + altCls + '"><div class="amdd-t-wrap">'
+        + '<div class="amdd-t-head"><div>'
+          + '<div class="amdd-t-kicker">' + esc(g.kicker) + '</div>'
+          + '<h2 class="amdd-t-h2">' + esc(g.title) + '</h2>'
+        + '</div></div>'
+        + '<div class="amdd-t-grid' + colCls + '">' + cards + '</div>'
+        + noteBox
+      + '</div></div>';
+    }).join("");
+
+    root.innerHTML =
+      '<div class="amdd-t-hero"><div class="amdd-t-wrap">'
+        + '<div class="amdd-t-pill">' + esc(hero.pill) + '</div>'
+        + '<h1 class="amdd-t-h1">' + esc(hero.title) + '</h1>'
+        + '<p class="amdd-t-lead">' + esc(hero.lead) + '</p>'
+      + '</div></div>'
+      + sectionsHtml;
+  }
+
+  function renderContact() {
+    var root = document.getElementById("amdd-contact-root");
+    if (!root) return;
+    var s = parseMeta("amdd-settings-data");
+    if (!s || !s.contact) return;
+    var c = s.contact;
+    var p = c.primary || {};
+    var f = c.facility || {};
+
+    var profiles = [];
+    if (p.scholar) profiles.push('<a href="' + esc(p.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>');
+    if (p.orcid) profiles.push('<a href="' + esc(p.orcid) + '" target="_blank" rel="noopener">ORCID</a>');
+    if (p.university_page) profiles.push('<a href="' + esc(p.university_page) + '" target="_blank" rel="noopener">Shiraz University Page</a>');
+    if (p.profile) profiles.push('<a href="' + esc(resolvePath(p.profile)) + '">Full Profile &rarr;</a>');
+
+    var phoneRow = p.phone
+      ? '<div><div class="amdd-c-row-label">Phone</div><div class="amdd-c-row-val">' + esc(p.phone) + '</div></div>'
+      : '';
+
+    var quickHtml = (c.quick_cards || []).map(function (q) {
+      return '<div class="amdd-c-mini">'
+        + '<div><h3>' + esc(q.title) + '</h3><p>' + esc(q.desc) + '</p></div>'
+        + '<a href="' + esc(resolvePath(q.link_url)) + '" class="amdd-c-mini-link">' + esc(q.link_label) + ' &rarr;</a>'
+        + '</div>';
+    }).join("");
+
+    root.innerHTML =
+      '<div class="amdd-c-hero"><div class="amdd-c-wrap">'
+        + '<div class="amdd-c-pill">' + esc(c.hero_pill) + '</div>'
+        + '<h1 class="amdd-c-h1">' + esc(c.hero_title) + '</h1>'
+        + '<p class="amdd-c-lead">' + esc(c.hero_lead) + '</p>'
+      + '</div></div>'
+      + '<div class="amdd-c-sec"><div class="amdd-c-wrap"><div class="amdd-c-grid">'
+        + '<div class="amdd-c-card">'
+          + '<div>'
+            + '<div class="amdd-c-kicker">' + esc(p.kicker) + '</div>'
+            + '<h2 class="amdd-c-name">' + esc(p.name) + '</h2>'
+            + '<p class="amdd-c-role">' + esc(p.role) + '</p>'
+            + '<div class="amdd-c-rows">'
+              + '<div><div class="amdd-c-row-label">Affiliation &amp; Address</div><div class="amdd-c-row-val">' + esc(p.address) + '</div></div>'
+              + phoneRow
+              + '<div><div class="amdd-c-row-label">Academic Email</div><div class="amdd-c-row-val"><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></div></div>'
+              + (profiles.length ? '<div><div class="amdd-c-row-label">Academic Profiles</div><div class="amdd-c-row-val">' + profiles.join(" &middot; ") + '</div></div>' : '')
+            + '</div>'
+          + '</div>'
+          + '<div class="amdd-c-actions">'
+            + '<a href="mailto:' + esc(p.email) + '?subject=AMDD%20Research%20Group%20Inquiry" class="amdd-c-btn-primary">Send Email &rarr;</a>'
+            + '<a href="' + esc(resolvePath("/research/#open-positions")) + '" class="amdd-c-btn-outline">View Open Positions</a>'
+          + '</div>'
+        + '</div>'
+        + '<div class="amdd-c-card navy">'
+          + '<div>'
+            + '<div class="amdd-c-kicker">' + esc(f.kicker) + '</div>'
+            + '<h2 class="amdd-c-name">' + esc(f.title) + '</h2>'
+            + '<p class="amdd-c-role">' + esc(f.desc) + '</p>'
+            + '<div style="border-top:1px solid rgba(255,255,255,0.16);padding-top:1rem;margin-top:.6rem">'
+              + '<div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#94A3B8;margin-bottom:.2rem">' + esc(f.manager_role) + '</div>'
+              + '<div style="font-size:1.08rem;font-weight:700;color:#FFFFFF;margin-bottom:.2rem">' + esc(f.manager_name) + '</div>'
+              + '<div style="font-size:.88rem;color:#CBD5E1;margin-bottom:.65rem">' + esc(f.manager_email)
+                + (f.manager_profile ? ' &middot; <a href="' + esc(resolvePath(f.manager_profile)) + '" style="color:#FFFFFF;text-decoration:underline;text-underline-offset:3px">Profile &rarr;</a>' : '')
+              + '</div>'
+            + '</div>'
+          + '</div>'
+          + '<div class="amdd-c-actions">'
+            + '<a href="mailto:' + esc(f.manager_email) + '?cc=' + esc(p.email || "") + '&amp;subject=Lab%20or%20MHPC%20Access%20Request" class="amdd-c-btn-white">Email Facility Manager &rarr;</a>'
+            + '<a href="' + esc(resolvePath("/hpc/")) + '" class="amdd-c-btn-ghost">MHPC Details</a>'
+          + '</div>'
+        + '</div>'
+      + '</div></div></div>'
+      + '<div class="amdd-c-sec alt"><div class="amdd-c-wrap"><div class="amdd-c-subgrid">' + quickHtml + '</div></div></div>';
+  }
+
+  function initCmsPages() {
+    renderLab();
+    renderHpc();
+    renderCourses();
+    renderContact();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCmsPages);
+  } else {
+    initCmsPages();
+  }
+})();
+</script>

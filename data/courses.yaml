@@ -1,0 +1,65 @@
+hero:
+  pill: "Teaching · Department of Materials Science & Engineering"
+  title: "University Courses & Lecture Notes"
+  lead: "Graduate and undergraduate courses taught by Dr. Mansour Kanani at Shiraz University, covering quantum mechanics of solids, atomistic simulation, semiconductor physics, and engineering mathematics."
+
+groups:
+  - kicker: "Doctoral & Master's Level"
+    title: "PhD & MSc Courses"
+    columns: 2
+    courses:
+      - badge: "PhD & MSc"
+        title: "Atomistic Simulation and Computational Materials Science"
+        desc: "Foundations and hands-on workflows of density functional theory (DFT), classical molecular dynamics, interatomic potentials, and multiscale modeling of defects, interfaces, and functional materials."
+        materials_note: "Syllabus & Lecture Notes · Available per semester"
+        syllabus_url: ""
+        slides_url: ""
+      - badge: "PhD & MSc"
+        title: "Advanced Engineering Mathematics"
+        desc: "Mathematical methods for materials physics and engineering, including partial differential equations, boundary-value problems, tensor analysis, and numerical solution techniques."
+        materials_note: "Syllabus & Lecture Notes · Available per semester"
+        syllabus_url: ""
+        slides_url: ""
+
+  - kicker: "Master's Level"
+    title: "MSc Courses"
+    columns: 3
+    courses:
+      - badge: "MSc"
+        title: "Quantum Mechanics in Materials Science"
+        desc: "Wave mechanics, operator formalism, electronic structure of atoms and periodic crystals, and quantum principles underlying modern functional materials."
+        materials_note: "Syllabus & Slides · Available per semester"
+        syllabus_url: ""
+        slides_url: ""
+      - badge: "MSc"
+        title: "Semiconductor Physics and Applications"
+        desc: "Energy band theory, carrier transport, p–n junctions, optical absorption, recombination mechanisms, and device physics of solar cells and optoelectronic sensors."
+        materials_note: "Syllabus & Slides · Available per semester"
+        syllabus_url: ""
+        slides_url: ""
+      - badge: "MSc"
+        title: "Advanced Solid State Physics"
+        desc: "Crystal symmetry, lattice dynamics and phonons, reciprocal space, electronic band structures, dielectric and optical properties of solids."
+        materials_note: "Syllabus & Slides · Available per semester"
+        syllabus_url: ""
+        slides_url: ""
+
+  - kicker: "Undergraduate Level"
+    title: "BSc Courses"
+    columns: 2
+    courses:
+      - badge: "BSc"
+        title: "Physical Properties of Materials"
+        desc: "Structure–property relationships governing electrical, optical, thermal, and magnetic behavior of metals, semiconductors, ceramics, and polymers."
+        materials_note: "Syllabus & Assignments · Available per semester"
+        syllabus_url: ""
+        slides_url: ""
+      - badge: "BSc"
+        title: "Engineering Mathematics"
+        desc: "Ordinary differential equations, Laplace and Fourier transforms, vector calculus, and applied mathematical tools for engineering analysis."
+        materials_note: "Syllabus & Assignments · Available per semester"
+        syllabus_url: ""
+        slides_url: ""
+
+note_title: "Course Materials & Laboratory Workshops"
+note_desc: "Detailed syllabi, slides, and assignments are distributed to enrolled students at the start of each term. Practical training workshops are also listed under our Solar Cells Laboratory page."

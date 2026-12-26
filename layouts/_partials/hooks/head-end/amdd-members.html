@@ -502,44 +502,41 @@
         return copy;
       });
 
-      var CATEGORIES = [
-        {
-          id: 'leader',
-          label: 'Group Leader',
-          short: 'Group Leader',
-          desc: 'Principal Investigator & Director of AMDD',
-          dot: '#14213D',
-          cls: 'amdd-cat-leader',
-          empty: 'Group Leader profile will appear here.'
-        },
-        {
-          id: 'postdoc',
-          label: 'Postdoctoral Researchers & Facility Managers',
-          short: 'Postdocs & Managers',
-          desc: 'Postdoctoral fellows and technical/executive leads of MHPC & Solar Cells Lab',
-          dot: '#0F766E',
-          cls: 'amdd-cat-postdoc',
-          empty: 'Postdoctoral researchers and facility managers will appear here.'
-        },
-        {
-          id: 'student',
-          label: 'PhD, MSc & BSc Students',
-          short: 'Students (PhD / MSc / BSc)',
-          desc: 'Graduate and undergraduate researchers working across simulation, AI, and experiments',
-          dot: '#1D4E89',
-          cls: 'amdd-cat-student',
-          empty: 'PhD, MSc, and BSc student profiles are currently being added. Interested in joining AMDD?'
-        },
-        {
-          id: 'alumni',
-          label: 'Former Members & Alumni',
-          short: 'Alumni',
-          desc: 'Graduated researchers and past contributors of the group',
-          dot: '#64748B',
-          cls: 'amdd-cat-alumni',
-          empty: 'Former group members and alumni will be listed here.'
-        }
+      var DEFAULT_CATEGORIES = [
+        { id: 'leader', label: 'Group Leader', short: 'Group Leader', desc: 'Principal Investigator & Director of AMDD', color: '#14213D', empty: 'Group Leader profile will appear here.' },
+        { id: 'postdoc', label: 'Postdoctoral Researchers & Facility Managers', short: 'Postdocs & Managers', desc: 'Postdoctoral fellows and technical/executive leads of MHPC & Solar Cells Lab', color: '#0F766E', empty: 'Postdoctoral researchers and facility managers will appear here.' },
+        { id: 'student', label: 'PhD, MSc & BSc Students', short: 'Students (PhD / MSc / BSc)', desc: 'Graduate and undergraduate researchers working across simulation, AI, and experiments', color: '#1D4E89', empty: 'PhD, MSc, and BSc student profiles are currently being added. Interested in joining AMDD?' },
+        { id: 'alumni', label: 'Former Members & Alumni', short: 'Alumni', desc: 'Graduated researchers and past contributors of the group', color: '#64748B', empty: 'Former group members and alumni will be listed here.' }
       ];
+
+      function hexTint(hex, alpha) {
+        var h = String(hex || '#14213D').replace('#', '').trim();
+        if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+        var num = parseInt(h, 16);
+        if (isNaN(num)) return 'rgba(20,33,61,' + alpha + ')';
+        return 'rgba(' + ((num >> 16) & 255) + ',' + ((num >> 8) & 255) + ',' + (num & 255) + ',' + alpha + ')';
+      }
+
+      var rawCats = (RAW_DATA && Array.isArray(RAW_DATA.categories) && RAW_DATA.categories.length)
+        ? RAW_DATA.categories
+        : DEFAULT_CATEGORIES;
+
+      var CATEGORIES = rawCats.map(function (c) {
+        var id = String(c.id || '').trim().toLowerCase();
+        var col = c.color || '#14213D';
+        var knownCls = (id === 'leader' || id === 'postdoc' || id === 'student' || id === 'alumni') ? ('amdd-cat-' + id) : '';
+        var styleVar = knownCls ? '' : ('--cat-color:' + col + ';--cat-soft:' + hexTint(col, 0.08) + ';--cat-border:' + hexTint(col, 0.32) + ';--cat-badge-bg:' + hexTint(col, 0.14) + ';--cat-badge-fg:' + col + ';');
+        return {
+          id: id,
+          label: c.label || c.short || id,
+          short: c.short || c.label || id,
+          desc: c.desc || '',
+          dot: col,
+          cls: knownCls,
+          styleVar: styleVar,
+          empty: c.empty || ('Members in ' + (c.label || id) + ' will be listed here.')
+        };
+      });
 
       var CAT_BY_ID = {};
       var CAT_ORDER = {};
@@ -608,7 +605,7 @@
           : '';
 
         return (
-          '<article class="amdd-mem-card ' + c.cls + ' cat-' + esc(c.id) + (hasProfile ? ' is-clickable' : '') + '"' +
+          '<article class="amdd-mem-card ' + c.cls + ' cat-' + esc(c.id) + (hasProfile ? ' is-clickable' : '') + '"' + (c.styleVar ? ' style="' + esc(c.styleVar) + '"' : '') +
           (hasProfile ? ' data-profile="' + esc(profileUrl) + '" tabindex="0"' : '') + '>' +
             '<div>' +
               '<div class="amdd-mem-top">' +
@@ -757,7 +754,7 @@
             }
 
             return (
-              '<div class="amdd-mem-group ' + cat.cls + '">' +
+              '<div class="amdd-mem-group ' + cat.cls + '"' + (cat.styleVar ? ' style="' + esc(cat.styleVar) + '"' : '') + '>' +
                 '<div class="amdd-mem-group-head">' +
                   '<div>' +
                     '<h3 class="amdd-mem-group-title">' + esc(cat.label) + '</h3>' +

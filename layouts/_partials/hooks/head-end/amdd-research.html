@@ -1,6 +1,13 @@
 {{- with hugo.Data.research -}}
 <meta id="amdd-research-data" name="amdd-research-data" content="{{ . | jsonify }}">
 <meta id="amdd-research-base" name="amdd-research-base" content="{{ site.Home.RelPermalink }}">
+<style>
+  .amdd-r-status.completed {
+    color: #475569;
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+  }
+</style>
 <script>
 (function () {
   var baseEl = document.getElementById("amdd-research-base");
@@ -34,16 +41,69 @@
       return;
     }
 
+    var pillars = Array.isArray(data.pillars) ? data.pillars : [];
+
+    /* 1. Home page research pillars */
+    var homePillarsRoot = document.getElementById("amdd-home-pillars-root");
+    if (homePillarsRoot && pillars.length) {
+      homePillarsRoot.innerHTML = pillars.map(function (pl) {
+        var anchor = resolvePath("/research/#" + (pl.id || ""));
+        var imgSrc = resolvePath(pl.image);
+        return '<div class="amdd-card">'
+          + '<div class="amdd-img wide"><img src="' + esc(imgSrc) + '" alt="' + esc(pl.title) + '" onerror="this.style.display=\'none\'"></div>'
+          + '<div class="amdd-body">'
+            + '<div class="amdd-title"><a href="' + esc(anchor) + '">' + esc(pl.title) + '</a></div>'
+            + '<p class="amdd-desc">' + esc(pl.short_desc || pl.full_desc || "") + '</p>'
+            + '<a href="' + esc(anchor) + '" class="amdd-link">Explore &rarr;</a>'
+          + '</div>'
+        + '</div>';
+      }).join("");
+    }
+
+    /* 2. Research page pillars */
+    var resPillarsRoot = document.getElementById("amdd-research-pillars-root");
+    if (resPillarsRoot && pillars.length) {
+      resPillarsRoot.innerHTML = '<div class="amdd-r-pillars">' + pillars.map(function (pl, idx) {
+        var imgSrc = resolvePath(pl.image);
+        var linkHref = resolvePath(pl.link || "#projects");
+        var chips = (pl.chips || []).map(function (ch) {
+          return '<span class="amdd-r-chip">' + esc(ch) + '</span>';
+        }).join("");
+        var badgeNum = pl.number || (String(idx + 1).padStart(2, "0") + " · " + (pl.label || "RESEARCH").toUpperCase());
+        var arrow = (String(pl.link || "").charAt(0) === "#") ? "&darr;" : "&rarr;";
+        return '<div class="amdd-r-pillar" id="' + esc(pl.id || ("pillar-" + (idx + 1))) + '">'
+          + '<div class="amdd-r-pillar-img">'
+            + '<img src="' + esc(imgSrc) + '" alt="' + esc(pl.title) + '" onerror="this.style.display=\'none\'">'
+            + '<span class="amdd-r-pillar-num">' + esc(badgeNum) + '</span>'
+          + '</div>'
+          + '<div class="amdd-r-pillar-body">'
+            + '<h3 class="amdd-r-card-title">' + esc(pl.title) + '</h3>'
+            + '<p class="amdd-r-card-desc">' + esc(pl.full_desc || pl.short_desc || "") + '</p>'
+            + (chips ? '<div class="amdd-r-chips">' + chips + '</div>' : '')
+            + '<a href="' + esc(linkHref) + '" class="amdd-r-more">' + esc(pl.link_label || "Learn more") + ' ' + arrow + '</a>'
+          + '</div>'
+        + '</div>';
+      }).join("") + '</div>';
+    }
+
+    /* 3. Projects with dynamic pillar filters */
     var projRoot = document.getElementById("amdd-projects-root");
     if (projRoot && Array.isArray(data.projects)) {
       var projects = data.projects;
-      var filters = [
-        { key: "all", label: "All Projects" },
-        { key: "photovoltaics", label: "Photovoltaics" },
-        { key: "computational", label: "Computational" },
-        { key: "fabrication", label: "Fabrication & Lab" },
-        { key: "data-driven", label: "Data-Driven & AI" }
-      ];
+      var filters = [{ key: "all", label: "All Projects" }];
+      var seen = { all: true };
+      pillars.forEach(function (pl) {
+        if (pl.id && !seen[pl.id]) {
+          seen[pl.id] = true;
+          filters.push({ key: pl.id, label: pl.label || pl.title });
+        }
+      });
+      projects.forEach(function (p) {
+        if (p.pillar && !seen[p.pillar]) {
+          seen[p.pillar] = true;
+          filters.push({ key: p.pillar, label: p.pillar_label || p.pillar });
+        }
+      });
       var activeFilter = "all";
 
       function renderProjects() {
@@ -58,7 +118,7 @@
           var c = counts[f.key] || 0;
           if (f.key !== "all" && c === 0) return;
           var cls = "amdd-r-tab" + (activeFilter === f.key ? " active" : "");
-          tabsHtml += '<button type="button" class="' + cls + '" data-filter="' + f.key + '">'
+          tabsHtml += '<button type="button" class="' + cls + '" data-filter="' + esc(f.key) + '">'
             + esc(f.label) + '<span class="amdd-r-count">' + c + '</span></button>';
         });
         tabsHtml += "</div>";
@@ -71,6 +131,8 @@
         filtered.forEach(function (p) {
           var imgSrc = resolvePath(p.image);
           var linkHref = resolvePath(p.link);
+          var statusText = String(p.status || "Active");
+          var isCompleted = /complete|finish|closed|archive/i.test(statusText);
           var tagsHtml = "";
           if (Array.isArray(p.tags) && p.tags.length) {
             tagsHtml = '<div class="amdd-r-chips">' + p.tags.map(function (t) {
@@ -87,13 +149,13 @@
           }
           cardsHtml += '<div class="amdd-r-proj-body">'
             + '<div class="amdd-r-proj-top">'
-            + '<span class="amdd-r-status">' + esc(p.status || "Active") + "</span>"
+            + '<span class="amdd-r-status' + (isCompleted ? ' completed' : '') + '">' + esc(statusText) + "</span>"
             + (p.lead ? '<span class="amdd-r-lead">' + esc(p.lead) + "</span>" : "")
             + "</div>"
             + '<h3 class="amdd-r-card-title">' + esc(p.title) + "</h3>"
             + '<p class="amdd-r-card-desc">' + esc(p.summary) + "</p>"
             + tagsHtml
-            + (linkHref ? '<a href="' + esc(linkHref) + '" class="amdd-r-more">Related outputs →</a>' : "")
+            + (linkHref ? '<a href="' + esc(linkHref) + '" class="amdd-r-more">Related outputs &rarr;</a>' : "")
             + "</div></article>";
         });
         cardsHtml += "</div>";
@@ -110,6 +172,7 @@
       renderProjects();
     }
 
+    /* 4. Open Positions */
     var posRoot = document.getElementById("amdd-positions-root");
     if (posRoot && Array.isArray(data.open_positions)) {
       var posHtml = '<div class="amdd-r-pos-grid">';
@@ -137,7 +200,7 @@
           + "</div>"
           + '<div class="amdd-r-pos-foot">'
           + (isOpen
-            ? '<a href="' + mailHref + '" class="amdd-r-apply-btn">Inquire &amp; Apply via Email →</a>'
+            ? '<a href="' + mailHref + '" class="amdd-r-apply-btn">Inquire &amp; Apply via Email &rarr;</a>'
             : '<span class="amdd-r-closed-note">Position currently filled</span>')
           + "</div></div>";
       });

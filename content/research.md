@@ -97,78 +97,9 @@ sections:
         <div class="amdd-r-sec" id="pillars">
         <div class="amdd-r-wrap">
         <div class="amdd-r-kicker">Core Research Themes</div>
-        <h2 class="amdd-r-h2">Four Connected Research Pillars</h2>
+        <h2 class="amdd-r-h2">Connected Research Pillars</h2>
         <p class="amdd-r-subtext">Aligned with our four-stage methodology—Fabricate, Analyse, Simulate, and Learn from Data—every project links atomistic understanding with measurable device performance.</p>
-        <div class="amdd-r-pillars">
-        <div class="amdd-r-pillar" id="computational">
-        <div class="amdd-r-pillar-img">
-        <img src="../uploads/research-computational.jpg?v=2" alt="Computational Materials Science">
-        <span class="amdd-r-pillar-num">01 · COMPUTATIONAL</span>
-        </div>
-        <div class="amdd-r-pillar-body">
-        <h3 class="amdd-r-card-title">Computational Materials Science</h3>
-        <p class="amdd-r-card-desc">First-principles electronic structure (DFT, DFT+U, spin-orbit DFT-1/2), point defects, grain boundaries, stacking faults in alloys (such as lamellar TiAl), and molecular dynamics of functional liquids and energy materials.</p>
-        <div class="amdd-r-chips">
-        <span class="amdd-r-chip">Quantum ESPRESSO</span>
-        <span class="amdd-r-chip">DFT-1/2 &amp; DFT+U</span>
-        <span class="amdd-r-chip">LAMMPS &amp; GROMACS</span>
-        <span class="amdd-r-chip">Interfaces &amp; Defects</span>
-        </div>
-        <a href="../hpc/" class="amdd-r-more">Explore MHPC Cluster →</a>
-        </div>
-        </div>
-        <div class="amdd-r-pillar" id="fabrication">
-        <div class="amdd-r-pillar-img">
-        <img src="../uploads/research-fabrication.jpg?v=2" alt="Fabrication and Characterization">
-        <span class="amdd-r-pillar-num">02 · EXPERIMENTAL</span>
-        </div>
-        <div class="amdd-r-pillar-body">
-        <h3 class="amdd-r-card-title">Fabrication &amp; Characterization</h3>
-        <p class="amdd-r-card-desc">Thin-film deposition and device synthesis in our Solar Cells Laboratory, combined with optical and electrical characterization for photovoltaics, nanostructured gas sensors (ZnO, WS₂), and battery cathodes.</p>
-        <div class="amdd-r-chips">
-        <span class="amdd-r-chip">PVD &amp; Sputtering</span>
-        <span class="amdd-r-chip">Photoluminescence (PL)</span>
-        <span class="amdd-r-chip">Sun Simulator</span>
-        <span class="amdd-r-chip">Hall-Effect</span>
-        </div>
-        <a href="../lab/" class="amdd-r-more">Explore Solar Cells Lab →</a>
-        </div>
-        </div>
-        <div class="amdd-r-pillar" id="data-driven">
-        <div class="amdd-r-pillar-img">
-        <img src="../uploads/research-data.jpg?v=2" alt="Data-Driven and AI Methods">
-        <span class="amdd-r-pillar-num">03 · SCIENTIFIC AI</span>
-        </div>
-        <div class="amdd-r-pillar-body">
-        <h3 class="amdd-r-card-title">Data-Driven &amp; AI-Driven Methods</h3>
-        <p class="amdd-r-card-desc">Machine-learned interatomic potentials (MLIP), curated optoelectronic databases, and automated high-throughput screening workflows that complement physics-based simulations and accelerate discovery.</p>
-        <div class="amdd-r-chips">
-        <span class="amdd-r-chip">Machine-Learning Potentials</span>
-        <span class="amdd-r-chip">Materials Databases</span>
-        <span class="amdd-r-chip">High-Throughput Screening</span>
-        <span class="amdd-r-chip">ML / DL Workflows</span>
-        </div>
-        <a href="#projects" class="amdd-r-more">View AI Projects ↓</a>
-        </div>
-        </div>
-        <div class="amdd-r-pillar" id="photovoltaics">
-        <div class="amdd-r-pillar-img">
-        <img src="../uploads/research-pv.jpg?v=2" alt="Photovoltaics and Optoelectronics">
-        <span class="amdd-r-pillar-num">04 · PHOTOVOLTAICS</span>
-        </div>
-        <div class="amdd-r-pillar-body">
-        <h3 class="amdd-r-card-title">Photovoltaics &amp; Optoelectronics</h3>
-        <p class="amdd-r-card-desc">End-to-end research on hybrid halide perovskites and perovskite–silicon / CZTSSe tandem solar cells, spanning band-gap engineering, optical transfer-matrix analysis, thermal management, and SCAPS-1D simulation.</p>
-        <div class="amdd-r-chips">
-        <span class="amdd-r-chip">Perovskite Solar Cells</span>
-        <span class="amdd-r-chip">Tandem Architectures</span>
-        <span class="amdd-r-chip">SCAPS-1D &amp; TMM</span>
-        <span class="amdd-r-chip">Heat Generation</span>
-        </div>
-        <a href="../publications/" class="amdd-r-more">Related Publications →</a>
-        </div>
-        </div>
-        </div>
+        <div id="amdd-research-pillars-root"></div>
         </div>
         </div>
         <div class="amdd-r-sec alt" id="projects">

@@ -1,3 +1,25 @@
+categories:
+  - id: "leader"
+    label: "Group Leader"
+    short: "Group Leader"
+    desc: "Principal Investigator & Director of AMDD"
+    color: "#14213D"
+  - id: "postdoc"
+    label: "Postdoctoral Researchers & Facility Managers"
+    short: "Postdocs & Managers"
+    desc: "Postdoctoral fellows and technical/executive leads of MHPC & Solar Cells Lab"
+    color: "#0F766E"
+  - id: "student"
+    label: "PhD, MSc & BSc Students"
+    short: "Students (PhD / MSc / BSc)"
+    desc: "Graduate and undergraduate researchers working across simulation, AI, and experiments"
+    color: "#1D4E89"
+  - id: "alumni"
+    label: "Former Members & Alumni"
+    short: "Alumni"
+    desc: "Graduated researchers and past contributors of the group"
+    color: "#64748B"
+
 # دسته‌بندی مجاز برای فیلد category:
 # leader  -> مدیر گروه (Group Leader)
 # postdoc -> محققان پسادکتری و دارای مسئولیت در گروه (Postdocs & Facility Managers)
