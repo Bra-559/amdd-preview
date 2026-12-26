@@ -1047,3 +1047,151 @@
   }
 })();
 </script>
+
+<style>
+  /* 1. حذف دکمه‌های اشتراک‌گذاری X، Facebook و WhatsApp (حفظ Email و LinkedIn) */
+  li:has(> a[href*="twitter.com"]),
+  li:has(> a[href*="x.com/intent"]),
+  li:has(> a[href*="x.com/share"]),
+  li:has(> a[href*="facebook.com/sharer"]),
+  li:has(> a[href*="facebook.com/share"]),
+  li:has(> a[href*="wa.me"]),
+  li:has(> a[href*="whatsapp.com"]),
+  li:has(> a[href^="whatsapp:"]),
+  a[href*="twitter.com/intent"],
+  a[href*="x.com/intent"],
+  a[href*="x.com/share"],
+  a[href*="facebook.com/sharer"],
+  a[href*="facebook.com/share"],
+  a[href*="wa.me"],
+  a[href*="whatsapp.com"],
+  a[href^="whatsapp:"] {
+    display: none !important;
+  }
+
+  /* 2. استایل بخش Abstract در صفحه تکی مقاله (دقیقاً در محدوده کادر سبز) */
+  .amdd-single-abstract {
+    margin: 1.5rem 0 1.85rem;
+    padding: 1.25rem 1.45rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #14213D;
+    border-radius: 8px;
+    text-align: left;
+  }
+  .amdd-single-abstract-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #14213D;
+    margin: 0 0 0.55rem !important;
+  }
+  .amdd-single-abstract-text {
+    font-size: 0.96rem;
+    line-height: 1.78;
+    color: #1E293B;
+    margin: 0 !important;
+    text-align: justify;
+  }
+</style>
+
+<script>
+(function () {
+  function enhanceSinglePublication() {
+    /* 1. حذف قطعی دکمه‌های X، Facebook و WhatsApp در تمام مرورگرها */
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = (a.getAttribute('href') || '').toLowerCase();
+      var lbl = (a.getAttribute('aria-label') || a.getAttribute('title') || '').toLowerCase();
+      var isBlocked =
+        h.indexOf('twitter.com/intent') !== -1 ||
+        h.indexOf('x.com/intent') !== -1 ||
+        h.indexOf('x.com/share') !== -1 ||
+        h.indexOf('facebook.com/sharer') !== -1 ||
+        h.indexOf('facebook.com/share') !== -1 ||
+        h.indexOf('wa.me') !== -1 ||
+        h.indexOf('whatsapp.com') !== -1 ||
+        h.indexOf('whatsapp:') === 0 ||
+        /\b(twitter|facebook|whatsapp)\b/.test(lbl);
+      if (isBlocked) {
+        var li = a.closest('li');
+        if (li && li.querySelectorAll('a').length === 1) {
+          li.style.display = 'none';
+        } else {
+          a.style.display = 'none';
+        }
+      }
+    });
+
+    /* 2. تزریق بخش Abstract در کادر سبز صفحه تکی مقاله (در صورت عدم نمایش پیش‌فرض توسط قالب) */
+    if (document.querySelector('.amdd-pubs-root')) return;
+    if (document.querySelector('.amdd-single-abstract')) return;
+
+    var curPath = window.location.pathname.replace(/\/+$/, '');
+    if (!/\/publications\/[^/]+$/.test(curPath)) return;
+
+    var metaEl = document.getElementById('amdd-pubs-data');
+    if (!metaEl) return;
+    var pubs = [];
+    try {
+      pubs = JSON.parse(metaEl.getAttribute('content') || '[]');
+    } catch (e) {
+      return;
+    }
+
+    var currentPub = null;
+    for (var i = 0; i < pubs.length; i++) {
+      var u = String(pubs[i].url || '').replace(/\/+$/, '');
+      if (u && (u === curPath || curPath.endsWith(u))) {
+        currentPub = pubs[i];
+        break;
+      }
+    }
+    if (!currentPub || !currentPub.summary || !currentPub.summary.trim()) return;
+
+    var abstractText = currentPub.summary.trim();
+    var container = document.querySelector('article') || document.querySelector('main') || document.body;
+
+    /* جلوگیری از تکرار در صورتی که خود Hugo Blox چکیده را قبلاً رندر کرده باشد */
+    var normBody = (container.textContent || '').replace(/\s+/g, ' ');
+    var probe = abstractText.replace(/\s+/g, ' ').slice(0, 60);
+    if (probe.length >= 25 && normBody.indexOf(probe) !== -1) return;
+
+    var box = document.createElement('section');
+    box.className = 'amdd-single-abstract';
+    box.innerHTML =
+      '<div class="amdd-single-abstract-label">Abstract</div>' +
+      '<p class="amdd-single-abstract-text"></p>';
+    box.querySelector('.amdd-single-abstract-text').textContent = abstractText;
+
+    /* پیدا کردن دقیق ردیف Type برای قرارگیری چکیده درست بالای آن */
+    var targetNode = null;
+    var nodes = container.querySelectorAll('div, dt, h3, h4, span, p');
+    for (var j = 0; j < nodes.length; j++) {
+      if (nodes[j].children.length === 0 && nodes[j].textContent.trim() === 'Type') {
+        var row = nodes[j].parentElement;
+        while (row && row.parentElement && row.parentElement !== container) {
+          var pText = row.parentElement.textContent || '';
+          if (pText.indexOf('Publication') !== -1) {
+            targetNode = row.parentElement;
+            break;
+          }
+          row = row.parentElement;
+        }
+        if (!targetNode && nodes[j].parentElement) targetNode = nodes[j].parentElement;
+        break;
+      }
+    }
+
+    if (targetNode && targetNode.parentNode) {
+      targetNode.parentNode.insertBefore(box, targetNode);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceSinglePublication);
+  } else {
+    enhanceSinglePublication();
+  }
+})();
+</script>

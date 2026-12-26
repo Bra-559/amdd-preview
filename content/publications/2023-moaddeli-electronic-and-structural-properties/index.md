@@ -8,4 +8,5 @@ publication: "*Physical Chemistry Chemical Physics*"
 doi: "10.1039/d3cp02472e"
 summary: ''
 featured: true
+abstract: "Fundamental understanding and optimization of the emerging mixed organic–inorganic hybrid perovskites for solar cells require multiscale modeling starting from ab initio quantum mechanics methods."
 ---
