@@ -1,4 +1,4 @@
-﻿main:
+main:
   - name: Research
     url: research/
     weight: 10
@@ -23,7 +23,7 @@
     url: teaching/
     weight: 50
   - name: Events
-    url: /#news
+    url: blog/
     weight: 60
   - name: Contact
     url: contact/

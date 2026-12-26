@@ -1,0 +1,1049 @@
+{{- $pubs := slice -}}
+{{- range (where site.RegularPages "Section" "publications").ByDate.Reverse -}}
+  {{- $venue := "" -}}
+  {{- with .Params.publication -}}
+    {{- if reflect.IsMap . -}}
+      {{- $venue = .name | default .short_name | default "" -}}
+    {{- else -}}
+      {{- $venue = printf "%v" . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $venue -}}
+    {{- with .Params.publication_short -}}{{- $venue = printf "%v" . -}}{{- end -}}
+  {{- end -}}
+  {{- $doi := "" -}}
+  {{- with .Params.hugoblox -}}
+    {{- if reflect.IsMap . -}}
+      {{- with .ids -}}
+        {{- if reflect.IsMap . -}}
+          {{- with .doi -}}{{- $doi = printf "%v" . -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $doi -}}
+    {{- with .Params.doi -}}{{- $doi = printf "%v" . -}}{{- end -}}
+  {{- end -}}
+  {{- $img := "" -}}
+  {{- with .Resources.GetMatch "*featured*" -}}
+    {{- $img = .RelPermalink -}}
+  {{- end -}}
+  {{- $feat := false -}}
+  {{- if .Params.featured -}}{{- $feat = true -}}{{- end -}}
+  {{- $summary := .Params.abstract | default .Params.summary | default "" -}}
+  {{- $pubs = $pubs | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "year" (.Date.Format "2006")
+      "date" (.Date.Format "2006-01-02")
+      "authors" (.Params.authors | default (slice))
+      "venue" $venue
+      "doi" $doi
+      "featured" $feat
+      "tags" (.Params.tags | default (slice))
+      "summary" $summary
+      "image" $img
+  ) -}}
+{{- end -}}
+
+{{- $events := slice -}}
+{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+  {{- $eImg := "" -}}
+  {{- with .Resources.GetMatch "*featured*" -}}
+    {{- $eImg = .RelPermalink -}}
+  {{- end -}}
+  {{- $eSum := .Params.summary | default (.Summary | plainify) | default "" -}}
+  {{- $events = $events | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "date" (.Date.Format "Jan 2, 2006")
+      "year" (.Date.Format "2006")
+      "summary" $eSum
+      "tags" (.Params.tags | default (slice))
+      "image" $eImg
+  ) -}}
+{{- end -}}
+
+<meta id="amdd-pubs-data" name="amdd-pubs-data" content="{{ $pubs | jsonify }}">
+<meta id="amdd-theses-data" name="amdd-theses-data" content="{{ with hugo.Data.theses }}{{ . | jsonify }}{{ else }}null{{ end }}">
+<meta id="amdd-events-data" name="amdd-events-data" content="{{ $events | jsonify }}">
+<meta id="amdd-pub-base" name="amdd-pub-base" content="{{ site.Home.RelPermalink }}">
+
+<style>
+  .amdd-pe-sec {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 3.5rem 0;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    text-align: left;
+  }
+  .amdd-pe-sec.alt {
+    background: #F6F7F9;
+    border-top: 1px solid #E5E5E5;
+    border-bottom: 1px solid #E5E5E5;
+  }
+  .amdd-pe-wrap {
+    width: min(1180px, 92vw);
+    margin: 0 auto;
+    text-align: left;
+  }
+  .amdd-pe-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-bottom: 1.85rem;
+  }
+  .amdd-pe-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #526075;
+    margin: 0 0 0.4rem !important;
+  }
+  .amdd-pe-h2 {
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem) !important;
+    font-weight: 700 !important;
+    color: #14213D !important;
+    letter-spacing: -0.015em;
+    line-height: 1.25 !important;
+    margin: 0 0 0.4rem !important;
+  }
+  .amdd-pe-sub {
+    font-size: 0.95rem !important;
+    color: #526075 !important;
+    line-height: 1.62 !important;
+    max-width: 680px;
+    margin: 0 !important;
+  }
+  .amdd-pe-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.18rem;
+    border-radius: 6px;
+    border: 1px solid #14213D;
+    background: #FFFFFF;
+    color: #14213D !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .amdd-pe-all-btn:hover {
+    background: #14213D;
+    color: #FFFFFF !important;
+  }
+
+  /* تب‌های اصلی صفحه Publications & Theses */
+  .amdd-pt-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .amdd-pt-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.62rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .amdd-pt-tab:hover {
+    border-color: #14213D;
+    color: #14213D;
+  }
+  .amdd-pt-tab.is-active {
+    background: #14213D;
+    border-color: #14213D;
+    color: #FFFFFF;
+  }
+  .amdd-pt-cnt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #475569;
+  }
+  .amdd-pt-tab.is-active .amdd-pt-cnt {
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+  }
+
+  /* نوار فیلتر و جستجو */
+  .amdd-pt-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 1.65rem;
+  }
+  .amdd-pt-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .amdd-pt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.88rem;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .amdd-pt-pill:hover {
+    border-color: #14213D;
+    color: #14213D;
+  }
+  .amdd-pt-pill.is-active {
+    background: #14213D;
+    border-color: #14213D;
+    color: #FFFFFF;
+  }
+  .amdd-pt-search {
+    min-width: 250px;
+    flex: 0 1 320px;
+    padding: 0.52rem 0.9rem;
+    border-radius: 7px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .amdd-pt-search:focus {
+    border-color: #14213D;
+    box-shadow: 0 0 0 3px rgba(20, 33, 61, 0.08);
+  }
+
+  /* کارت مقالات برگزیده صفحه اصلی (گرید ۲ ستونه متقارن) */
+  .amdd-pub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .amdd-pub-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #14213D;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .amdd-pub-card:hover {
+    transform: translateY(-2px);
+    border-color: #14213D;
+    box-shadow: 0 10px 24px rgba(20, 33, 61, 0.07);
+  }
+  .amdd-pub-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    background: #14213D;
+    overflow: hidden;
+    border-bottom: 1px solid #E5E5E5;
+  }
+  .amdd-pub-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
+    margin: 0 !important;
+  }
+  .amdd-pub-card-in {
+    padding: 1.35rem 1.45rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    flex: 1;
+  }
+  .amdd-pub-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+  .amdd-yr-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #14213D;
+    padding: 0.18rem 0.56rem;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .amdd-feat-badge {
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0F766E;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 0.16rem 0.52rem;
+    border-radius: 4px;
+  }
+  .amdd-pub-c-title {
+    font-size: 1.02rem !important;
+    font-weight: 700 !important;
+    color: #14213D !important;
+    line-height: 1.42 !important;
+    margin: 0 0 0.5rem !important;
+  }
+  .amdd-pub-c-title a {
+    color: #14213D !important;
+    text-decoration: none !important;
+  }
+  .amdd-pub-c-title a:hover {
+    color: #1D4E89 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+  .amdd-pub-c-authors {
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0 0 0.35rem !important;
+  }
+  .amdd-pub-c-authors strong {
+    color: #14213D;
+    font-weight: 700;
+  }
+  .amdd-pub-c-venue {
+    font-size: 0.84rem;
+    color: #526075;
+    font-style: italic;
+    margin: 0 !important;
+  }
+  .amdd-pub-c-foot {
+    padding-top: 0.85rem;
+    border-top: 1px solid #EEF2F6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .amdd-pub-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #14213D !important;
+    text-decoration: none !important;
+  }
+  .amdd-pub-link:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+  .amdd-doi-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.72rem;
+    border-radius: 5px;
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #14213D !important;
+    font-size: 0.77rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+  .amdd-doi-btn:hover {
+    background: #14213D;
+    border-color: #14213D;
+    color: #FFFFFF !important;
+  }
+
+  /* نمای آرشیو سال‌به‌سال صفحه کامل Publications */
+  .amdd-yr-group {
+    margin-bottom: 2.1rem;
+  }
+  .amdd-yr-group:last-child {
+    margin-bottom: 0;
+  }
+  .amdd-yr-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.95rem !important;
+    padding-left: 0.8rem;
+    border-left: 4px solid #14213D;
+    font-size: 1.18rem !important;
+    font-weight: 700 !important;
+    color: #14213D !important;
+  }
+  .amdd-yr-count {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #526075;
+    background: #EEF2F6;
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+  }
+  .amdd-pub-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .amdd-pub-row {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 3px solid #14213D;
+    border-radius: 9px;
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .amdd-pub-row:hover {
+    border-color: #14213D;
+    box-shadow: 0 6px 18px rgba(20, 33, 61, 0.06);
+  }
+  .amdd-pub-row-left {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+  }
+  .amdd-pub-row-img {
+    width: 118px;
+    height: 82px;
+    border-radius: 6px;
+    overflow: hidden;
+    flex: none;
+    border: 1px solid #E2E8F0;
+    background: #14213D;
+  }
+  .amdd-pub-row-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
+    margin: 0 !important;
+  }
+  .amdd-pub-row-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+    flex: none;
+  }
+
+  /* کارت‌های پایان‌نامه‌ها (Theses) */
+  .amdd-th-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .amdd-th-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 4px solid var(--th-color, #14213D);
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .amdd-th-card:hover {
+    border-color: var(--th-color, #14213D);
+    box-shadow: 0 10px 24px rgba(20, 33, 61, 0.07);
+  }
+  .amdd-th-phd { --th-color: #14213D; --th-bg: #14213D; --th-fg: #FFFFFF; }
+  .amdd-th-msc { --th-color: #0F766E; --th-bg: #CCFBF1; --th-fg: #0F766E; }
+  .amdd-th-bsc { --th-color: #1D4E89; --th-bg: #DBEAFE; --th-fg: #1D4E89; }
+  .amdd-th-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: var(--th-bg, #EEF2F6);
+    color: var(--th-fg, #14213D);
+  }
+  .amdd-th-empty {
+    background: #FAFBFD;
+    border: 1px dashed #CBD5E1;
+    border-radius: 10px;
+    padding: 2rem 2.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  /* کارت‌های Events (صفحه اصلی و صفحه آرشیو /blog/) */
+  .amdd-ev-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+  .amdd-ev-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #14213D;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .amdd-ev-card:hover {
+    transform: translateY(-3px);
+    border-color: #14213D;
+    box-shadow: 0 12px 26px rgba(20, 33, 61, 0.08);
+  }
+  .amdd-ev-body {
+    padding: 1.4rem 1.45rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    flex: 1;
+  }
+  .amdd-ev-date {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #526075;
+    background: #EEF2F6;
+    padding: 0.22rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.65rem;
+  }
+  .amdd-ev-title {
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: #14213D !important;
+    line-height: 1.38 !important;
+    margin: 0 0 0.5rem !important;
+  }
+  .amdd-ev-title a {
+    color: #14213D !important;
+    text-decoration: none !important;
+  }
+  .amdd-ev-title a:hover {
+    color: #1D4E89 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+  .amdd-ev-sum {
+    font-size: 0.88rem;
+    color: #526075;
+    line-height: 1.62;
+    margin: 0 !important;
+  }
+  .amdd-ev-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+  }
+  .amdd-ev-tag {
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #334155;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 0.16rem 0.52rem;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 960px) {
+    .amdd-ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 780px) {
+    .amdd-pub-grid, .amdd-th-grid, .amdd-ev-grid { grid-template-columns: 1fr; }
+    .amdd-pub-row { flex-direction: column; }
+    .amdd-pub-row-actions { flex-direction: row; align-items: center; }
+  }
+</style>
+
+<script>
+(function () {
+  function initPubsAndEvents() {
+    var baseEl = document.getElementById('amdd-pub-base');
+    var BASE = baseEl ? (baseEl.getAttribute('content') || '/') : '/';
+    if (!BASE) BASE = '/';
+    if (BASE.charAt(BASE.length - 1) !== '/') BASE += '/';
+
+    function resolvePath(p) {
+      var s = String(p || '').trim();
+      if (!s) return '';
+      if (/^(https?:|mailto:|#)/i.test(s)) return s;
+      if (BASE !== '/' && s.indexOf(BASE) === 0) return s;
+      if (s.charAt(0) === '/') return BASE + s.slice(1);
+      return BASE + s;
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseMeta(id, fallback) {
+      var el = document.getElementById(id);
+      if (!el) return fallback;
+      try {
+        var v = JSON.parse(el.getAttribute('content') || 'null');
+        return v == null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function cleanVenue(v) {
+      return String(v || '').replace(/^\*+|\*+$/g, '').trim();
+    }
+
+    function doiHref(d) {
+      var s = String(d || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      return 'https://doi.org/' + s.replace(/^doi:\s*/i, '');
+    }
+
+    function formatAuthors(list) {
+      if (!Array.isArray(list) || !list.length) return '';
+      return list.map(function (a) {
+        var name = String(a || '').trim();
+        var lower = name.toLowerCase();
+        if (lower === 'me' || lower === 'admin') name = 'M. Kanani';
+        else if (lower === 'moaddeli') name = 'M. Moaddeli';
+        var safe = esc(name);
+        if (/kanani|moaddeli/i.test(name)) return '<strong>' + safe + '</strong>';
+        return safe;
+      }).join(', ');
+    }
+
+    var ALL_PUBS = parseMeta('amdd-pubs-data', []);
+    if (!Array.isArray(ALL_PUBS)) ALL_PUBS = [];
+
+    var RAW_THESES = parseMeta('amdd-theses-data', null);
+    var ALL_THESES = Array.isArray(RAW_THESES)
+      ? RAW_THESES
+      : (RAW_THESES && Array.isArray(RAW_THESES.theses) ? RAW_THESES.theses : []);
+
+    var ALL_EVENTS = parseMeta('amdd-events-data', []);
+    if (!Array.isArray(ALL_EVENTS)) ALL_EVENTS = [];
+
+    /* به روزرسانی شمارنده‌های زنده در بنر بالای صفحه Publications */
+    var statPub = document.getElementById('amdd-stat-pubs');
+    if (statPub) statPub.textContent = ALL_PUBS.length + ' Publications';
+    var statTh = document.getElementById('amdd-stat-theses');
+    if (statTh) statTh.textContent = ALL_THESES.length ? (ALL_THESES.length + ' Theses') : 'PhD / MSc / BSc Theses';
+
+    /* ── 1. رندر مقالات (صفحه اصلی و صفحه کامل) ── */
+    document.querySelectorAll('.amdd-pubs-root').forEach(function (root) {
+      if (root.dataset.amddInit === '1') return;
+      root.dataset.amddInit = '1';
+      var mode = root.getAttribute('data-mode') || 'home';
+
+      if (mode === 'home') {
+        var featured = ALL_PUBS.filter(function (p) { return p.featured; });
+        var rest = ALL_PUBS.filter(function (p) { return !p.featured; });
+        var selected = featured.concat(rest).slice(0, 6);
+
+        var cardsHtml = selected.map(function (p) {
+          var doi = doiHref(p.doi);
+          var venue = cleanVenue(p.venue);
+          var thumb = p.image
+            ? '<div class="amdd-pub-thumb"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>'
+            : '';
+          return (
+            '<article class="amdd-pub-card">' +
+              thumb +
+              '<div class="amdd-pub-card-in">' +
+                '<div>' +
+                  '<div class="amdd-pub-badges">' +
+                    '<span class="amdd-yr-badge">' + esc(p.year) + '</span>' +
+                    (p.featured ? '<span class="amdd-feat-badge">Selected</span>' : '') +
+                  '</div>' +
+                  '<h3 class="amdd-pub-c-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h3>' +
+                  '<p class="amdd-pub-c-authors">' + formatAuthors(p.authors) + '</p>' +
+                  (venue ? '<p class="amdd-pub-c-venue">' + esc(venue) + '</p>' : '') +
+                '</div>' +
+                '<div class="amdd-pub-c-foot">' +
+                  '<a href="' + esc(p.url) + '" class="amdd-pub-link">Details &rarr;</a>' +
+                  (doi ? '<a href="' + esc(doi) + '" target="_blank" rel="noopener" class="amdd-doi-btn">DOI &nearr;</a>' : '') +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        root.innerHTML =
+          '<div class="amdd-pe-sec">' +
+            '<div class="amdd-pe-wrap">' +
+              '<div class="amdd-pe-head">' +
+                '<div>' +
+                  '<div class="amdd-pe-eyebrow">Research Outputs &middot; AMDD Group</div>' +
+                  '<h2 class="amdd-pe-h2">Selected Publications</h2>' +
+                  '<p class="amdd-pe-sub">Recent peer-reviewed articles spanning perovskite photovoltaics, DFT &amp; molecular dynamics simulations, gas sensors, and energy storage.</p>' +
+                '</div>' +
+                '<a href="' + esc(resolvePath('/publications/')) + '" class="amdd-pe-all-btn">All Publications &amp; Theses (' + ALL_PUBS.length + ') &rarr;</a>' +
+              '</div>' +
+              '<div class="amdd-pub-grid">' + cardsHtml + '</div>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      /* ── حالت کامل (/publications/): تب مقالات + تب پایان‌نامه‌ها ── */
+      var activeTab = (window.location.hash === '#theses') ? 'theses' : 'publications';
+      var activeYear = 'all';
+      var searchTerm = '';
+      var activeDegree = 'all';
+
+      var yearsList = [];
+      ALL_PUBS.forEach(function (p) {
+        if (p.year && yearsList.indexOf(p.year) === -1) yearsList.push(p.year);
+      });
+      yearsList.sort(function (a, b) { return Number(b) - Number(a); });
+      var recentYears = yearsList.slice(0, 4);
+
+      function renderFull() {
+        var switchHtml =
+          '<div class="amdd-pt-switch" role="tablist">' +
+            '<button type="button" class="amdd-pt-tab' + (activeTab === 'publications' ? ' is-active' : '') + '" data-tab="publications">' +
+              'Journal &amp; Conference Publications <span class="amdd-pt-cnt">' + ALL_PUBS.length + '</span>' +
+            '</button>' +
+            '<button type="button" class="amdd-pt-tab' + (activeTab === 'theses' ? ' is-active' : '') + '" data-tab="theses">' +
+              'Student Theses (PhD / MSc / BSc) <span class="amdd-pt-cnt">' + ALL_THESES.length + '</span>' +
+            '</button>' +
+          '</div>';
+
+        var bodyHtml = '';
+
+        if (activeTab === 'publications') {
+          var q = searchTerm.trim().toLowerCase();
+          var filtered = ALL_PUBS.filter(function (p) {
+            if (activeYear === 'earlier') {
+              if (recentYears.indexOf(p.year) !== -1) return false;
+            } else if (activeYear !== 'all' && p.year !== activeYear) {
+              return false;
+            }
+            if (q) {
+              var hay = (p.title + ' ' + (p.authors || []).join(' ') + ' ' + p.venue + ' ' + p.year).toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          });
+
+          var yearPills = '<button type="button" class="amdd-pt-pill' + (activeYear === 'all' ? ' is-active' : '') + '" data-year="all">All Years</button>';
+          recentYears.forEach(function (y) {
+            yearPills += '<button type="button" class="amdd-pt-pill' + (activeYear === y ? ' is-active' : '') + '" data-year="' + esc(y) + '">' + esc(y) + '</button>';
+          });
+          if (yearsList.length > recentYears.length) {
+            yearPills += '<button type="button" class="amdd-pt-pill' + (activeYear === 'earlier' ? ' is-active' : '') + '" data-year="earlier">Earlier</button>';
+          }
+
+          var toolbarHtml =
+            '<div class="amdd-pt-toolbar">' +
+              '<div class="amdd-pt-pills">' + yearPills + '</div>' +
+              '<input type="search" class="amdd-pt-search" id="amdd-pub-search" placeholder="Search title, author, journal..." value="' + esc(searchTerm) + '">' +
+            '</div>';
+
+          var byYear = {};
+          var orderYears = [];
+          filtered.forEach(function (p) {
+            var y = p.year || 'Other';
+            if (!byYear[y]) { byYear[y] = []; orderYears.push(y); }
+            byYear[y].push(p);
+          });
+
+          var listHtml = '';
+          if (!filtered.length) {
+            listHtml = '<div class="amdd-th-empty"><span>No publications matched your filter.</span></div>';
+          } else {
+            listHtml = orderYears.map(function (y) {
+              var rows = byYear[y].map(function (p) {
+                var doi = doiHref(p.doi);
+                var venue = cleanVenue(p.venue);
+                var imgBox = p.image
+                  ? '<div class="amdd-pub-row-img"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>'
+                  : '';
+                return (
+                  '<article class="amdd-pub-row">' +
+                    '<div class="amdd-pub-row-left">' +
+                      imgBox +
+                      '<div style="min-width:0">' +
+                        '<div class="amdd-pub-badges">' +
+                          '<span class="amdd-yr-badge">' + esc(p.year) + '</span>' +
+                          (p.featured ? '<span class="amdd-feat-badge">Featured</span>' : '') +
+                        '</div>' +
+                        '<h3 class="amdd-pub-c-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h3>' +
+                        '<p class="amdd-pub-c-authors">' + formatAuthors(p.authors) + '</p>' +
+                        (venue ? '<p class="amdd-pub-c-venue">' + esc(venue) + '</p>' : '') +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="amdd-pub-row-actions">' +
+                      (doi ? '<a href="' + esc(doi) + '" target="_blank" rel="noopener" class="amdd-doi-btn">DOI &nearr;</a>' : '') +
+                      '<a href="' + esc(p.url) + '" class="amdd-pub-link">Details &rarr;</a>' +
+                    '</div>' +
+                  '</article>'
+                );
+              }).join('');
+              return (
+                '<div class="amdd-yr-group">' +
+                  '<h2 class="amdd-yr-heading">' + esc(y) + ' <span class="amdd-yr-count">' + byYear[y].length + '</span></h2>' +
+                  '<div class="amdd-pub-rows">' + rows + '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+
+          bodyHtml = toolbarHtml + listHtml;
+        } else {
+          var degrees = ['all', 'PhD', 'MSc', 'BSc'];
+          var degPills = degrees.map(function (d) {
+            var label = d === 'all' ? 'All Degrees' : d + ' Theses';
+            return '<button type="button" class="amdd-pt-pill' + (activeDegree === d ? ' is-active' : '') + '" data-deg="' + d + '">' + label + '</button>';
+          }).join('');
+
+          var filteredTh = activeDegree === 'all'
+            ? ALL_THESES
+            : ALL_THESES.filter(function (t) { return String(t.level || '').toLowerCase() === activeDegree.toLowerCase(); });
+
+          var thContent = '';
+          if (!ALL_THESES.length) {
+            thContent =
+              '<div class="amdd-th-empty">' +
+                '<div>' +
+                  '<div class="amdd-pe-eyebrow">Theses Archive</div>' +
+                  '<h3 style="font-size:1.12rem;font-weight:700;color:#14213D;margin:0 0 0.35rem">PhD, MSc &amp; BSc Theses Archive</h3>' +
+                  '<p style="font-size:0.9rem;color:#526075;margin:0;max-width:640px;line-height:1.6">Defended and ongoing graduate and undergraduate theses supervised in the AMDD group are currently being compiled and added here. Interested in starting a thesis with us?</p>' +
+                '</div>' +
+                '<a href="' + esc(resolvePath('/research/#open-positions')) + '" class="amdd-pe-all-btn">View Open Thesis Topics &rarr;</a>' +
+              '</div>';
+          } else if (!filteredTh.length) {
+            thContent = '<div class="amdd-th-empty"><span>No ' + esc(activeDegree) + ' theses listed yet.</span></div>';
+          } else {
+            thContent = '<div class="amdd-th-grid">' + filteredTh.map(function (t) {
+              var lv = String(t.level || 'MSc').toLowerCase();
+              var cls = lv === 'phd' ? 'amdd-th-phd' : (lv === 'bsc' ? 'amdd-th-bsc' : 'amdd-th-msc');
+              var stUrl = resolvePath(t.student_profile);
+              var studentHtml = stUrl
+                ? '<a href="' + esc(stUrl) + '" style="color:#14213D;font-weight:700;text-decoration:underline;text-underline-offset:3px">' + esc(t.student) + '</a>'
+                : '<strong>' + esc(t.student) + '</strong>';
+              var doi = doiHref(t.paper_doi);
+              var pdf = resolvePath(t.pdf);
+              var thumb = t.image
+                ? '<div class="amdd-pub-thumb" style="margin:-1.4rem -1.5rem 0.9rem;width:calc(100% + 3rem)"><img src="' + esc(resolvePath(t.image)) + '" alt="' + esc(t.title) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>'
+                : '';
+              return (
+                '<article class="amdd-th-card ' + cls + '">' +
+                  '<div>' +
+                    thumb +
+                    '<div class="amdd-pub-badges">' +
+                      '<span class="amdd-th-badge">' + esc(t.level || 'Thesis') + '</span>' +
+                      (t.year ? '<span class="amdd-yr-badge">' + esc(t.year) + '</span>' : '') +
+                      (t.status ? '<span class="amdd-feat-badge">' + esc(t.status) + '</span>' : '') +
+                    '</div>' +
+                    '<h3 class="amdd-pub-c-title">' + esc(t.title) + '</h3>' +
+                    '<p class="amdd-pub-c-authors">Student: ' + studentHtml + (t.supervisors ? ' &middot; Supervisor: ' + esc(t.supervisors) : '') + '</p>' +
+                    (t.summary ? '<p class="amdd-ev-sum" style="margin-top:0.5rem !important">' + esc(t.summary) + '</p>' : '') +
+                  '</div>' +
+                  '<div class="amdd-pub-c-foot">' +
+                    '<span style="font-size:0.78rem;color:#64748B;font-weight:600">' + esc(t.pillar || 'AMDD Group') + '</span>' +
+                    '<div style="display:flex;gap:0.45rem">' +
+                      (doi ? '<a href="' + esc(doi) + '" target="_blank" rel="noopener" class="amdd-doi-btn">Related Paper &nearr;</a>' : '') +
+                      (pdf ? '<a href="' + esc(pdf) + '" target="_blank" rel="noopener" class="amdd-doi-btn">PDF &rarr;</a>' : '') +
+                    '</div>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') + '</div>';
+          }
+
+          bodyHtml =
+            '<div class="amdd-pt-toolbar"><div class="amdd-pt-pills">' + degPills + '</div></div>' +
+            thContent;
+        }
+
+        root.innerHTML =
+          '<div class="amdd-pe-sec">' +
+            '<div class="amdd-pe-wrap">' +
+              switchHtml +
+              bodyHtml +
+            '</div>' +
+          '</div>';
+
+        root.querySelectorAll('.amdd-pt-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeTab = btn.getAttribute('data-tab') || 'publications';
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, '', activeTab === 'theses' ? '#theses' : window.location.pathname);
+            }
+            renderFull();
+          });
+        });
+
+        root.querySelectorAll('.amdd-pt-pill[data-year]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeYear = btn.getAttribute('data-year') || 'all';
+            renderFull();
+          });
+        });
+
+        root.querySelectorAll('.amdd-pt-pill[data-deg]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeDegree = btn.getAttribute('data-deg') || 'all';
+            renderFull();
+          });
+        });
+
+        var inp = root.querySelector('#amdd-pub-search');
+        if (inp) {
+          inp.addEventListener('input', function () {
+            searchTerm = inp.value;
+            renderFull();
+            var nextInp = root.querySelector('#amdd-pub-search');
+            if (nextInp) {
+              nextInp.focus();
+              nextInp.setSelectionRange(nextInp.value.length, nextInp.value.length);
+            }
+          });
+        }
+      }
+
+      renderFull();
+    });
+
+    /* ── 2. رندر Events (صفحه اصلی و صفحه آرشیو /blog/) ── */
+    document.querySelectorAll('.amdd-events-root').forEach(function (root) {
+      if (root.dataset.amddInit === '1') return;
+      root.dataset.amddInit = '1';
+      var mode = root.getAttribute('data-mode') || 'home';
+      var activeTag = 'all';
+
+      function renderEvents() {
+        var list = mode === 'home' ? ALL_EVENTS.slice(0, 3) : (
+          activeTag === 'all'
+            ? ALL_EVENTS
+            : ALL_EVENTS.filter(function (e) { return Array.isArray(e.tags) && e.tags.indexOf(activeTag) !== -1; })
+        );
+
+        var cardsHtml = list.map(function (ev) {
+          var tagsHtml = (Array.isArray(ev.tags) && ev.tags.length)
+            ? '<div class="amdd-ev-tags">' + ev.tags.map(function (t) { return '<span class="amdd-ev-tag">' + esc(t) + '</span>'; }).join('') + '</div>'
+            : '';
+          var imgHtml = ev.image
+            ? '<div class="amdd-pub-thumb"><img src="' + esc(ev.image) + '" alt="' + esc(ev.title) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>'
+            : '';
+          return (
+            '<article class="amdd-ev-card">' +
+              imgHtml +
+              '<div class="amdd-ev-body">' +
+                '<div>' +
+                  '<span class="amdd-ev-date">' + esc(ev.date) + '</span>' +
+                  '<h3 class="amdd-ev-title"><a href="' + esc(ev.url) + '">' + esc(ev.title) + '</a></h3>' +
+                  '<p class="amdd-ev-sum">' + esc(ev.summary) + '</p>' +
+                  tagsHtml +
+                '</div>' +
+                '<div class="amdd-pub-c-foot">' +
+                  '<a href="' + esc(ev.url) + '" class="amdd-pub-link">Read announcement &rarr;</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        if (mode === 'home') {
+          root.innerHTML =
+            '<div class="amdd-pe-sec">' +
+              '<div class="amdd-pe-wrap">' +
+                '<div class="amdd-pe-head">' +
+                  '<div>' +
+                    '<div class="amdd-pe-eyebrow">Updates &amp; Activities</div>' +
+                    '<h2 class="amdd-pe-h2">Events &amp; Announcements</h2>' +
+                    '<p class="amdd-pe-sub">Conferences, recent milestones, laboratory workshops, and collaboration updates from the AMDD group.</p>' +
+                  '</div>' +
+                  '<a href="' + esc(resolvePath('/blog/')) + '" class="amdd-pe-all-btn">All Events &rarr;</a>' +
+                '</div>' +
+                '<div class="amdd-ev-grid">' + cardsHtml + '</div>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        var allTags = [];
+        ALL_EVENTS.forEach(function (ev) {
+          (ev.tags || []).forEach(function (t) {
+            if (allTags.indexOf(t) === -1) allTags.push(t);
+          });
+        });
+
+        var tagBar = '<div class="amdd-pt-toolbar"><div class="amdd-pt-pills">' +
+          '<button type="button" class="amdd-pt-pill' + (activeTag === 'all' ? ' is-active' : '') + '" data-evtag="all">All Events (' + ALL_EVENTS.length + ')</button>' +
+          allTags.map(function (t) {
+            return '<button type="button" class="amdd-pt-pill' + (activeTag === t ? ' is-active' : '') + '" data-evtag="' + esc(t) + '">' + esc(t) + '</button>';
+          }).join('') +
+        '</div></div>';
+
+        root.innerHTML =
+          '<div class="amdd-pe-sec">' +
+            '<div class="amdd-pe-wrap">' +
+              tagBar +
+              '<div class="amdd-ev-grid">' + cardsHtml + '</div>' +
+            '</div>' +
+          '</div>';
+
+        root.querySelectorAll('.amdd-pt-pill[data-evtag]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeTag = btn.getAttribute('data-evtag') || 'all';
+            renderEvents();
+          });
+        });
+      }
+
+      renderEvents();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPubsAndEvents);
+  } else {
+    initPubsAndEvents();
+  }
+})();
+</script>

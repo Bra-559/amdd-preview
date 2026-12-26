@@ -251,17 +251,17 @@ sections:
       spacing:
         padding: ['0', '0', '0', '0']
 
-  - block: collection
+  - block: markdown
     id: papers
     content:
-      title: Selected Publications
-      filters:
-        folders:
-          - publications
-        featured_only: true
+      title: ''
+      subtitle: ''
+      text: |-
+        <div class="amdd-pubs-root" data-mode="home"></div>
     design:
-      view: article-grid
-      columns: 2
+      columns: '1'
+      spacing:
+        padding: ['0', '0', '0', '0']
 
   - block: markdown
     id: members
@@ -275,13 +275,15 @@ sections:
       spacing:
         padding: ['0', '0', '0', '0']
 
-  - block: collection
+  - block: markdown
     id: news
     content:
-      title: 'Events'
-      page_type: blog
-      count: 3
-      order: desc
+      title: ''
+      subtitle: ''
+      text: |-
+        <div class="amdd-events-root" data-mode="home"></div>
     design:
-      view: card
+      columns: '1'
+      spacing:
+        padding: ['0', '0', '0', '0']
 ---

@@ -1,0 +1,22 @@
+# ==============================================================================
+# AMDD Student Theses (PhD, MSc & BSc)
+# ------------------------------------------------------------------------------
+# مقادیر مجاز برای level:  PhD | MSc | BSc
+# مقادیر مجاز برای status: Defended | In Progress
+# برای افزودن پایان‌نامه جدید، علامت # را از بلوک نمونه زیر بردارید و پر کنید.
+# ==============================================================================
+
+theses: []
+
+  # - title: "Optoelectronic and Thermal Modeling of Perovskite–Silicon Tandem Solar Cells"
+  #   student: "Ali Rezaei"
+  #   student_profile: ""          # اختیاری، مثلاً: /members/ali-rezaei/
+  #   level: "MSc"                 # PhD | MSc | BSc
+  #   year: 2025
+  #   status: "Defended"           # Defended | In Progress
+  #   supervisors: "Dr. Mansour Kanani"
+  #   pillar: "Photovoltaics & Optoelectronics"
+  #   summary: "Coupled transfer-matrix optical analysis and SCAPS-1D device simulation to minimize optical and thermal losses in tandem solar cells."
+  #   image: ""                    # اختیاری، مثلاً: /uploads/thesis-tandem.jpg
+  #   paper_doi: ""                # اختیاری، لینک DOI مقاله مستخرج از پایان‌نامه
+  #   pdf: ""                      # اختیاری، لینک فایل یا چکیده PDF
